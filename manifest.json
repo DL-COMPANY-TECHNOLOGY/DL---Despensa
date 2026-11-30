@@ -1,0 +1,18 @@
+{
+  "name": "DL DESPENSA · El inventario de tu casa",
+  "short_name": "DL DESPENSA",
+  "description": "Sabe qué hay en tu casa, qué se va a vencer y arma sola tu lista de mercado para compartir con la familia. Una app de DL COMPANY -TECHNOLOGY-.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f7f1",
+  "theme_color": "#0f766e",
+  "lang": "es-CO",
+  "categories": ["lifestyle", "food", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

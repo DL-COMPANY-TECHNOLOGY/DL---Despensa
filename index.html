@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DL DESPENSA · El inventario de tu casa</title>
+<meta name="description" content="DL DESPENSA: sabe qué hay en tu casa, qué se va a vencer y arma sola tu lista de mercado para compartir con la familia. Una app de DL COMPANY -TECHNOLOGY-.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL DESPENSA">
+<meta property="og:title" content="DL DESPENSA · El inventario de tu casa">
+<meta property="og:description" content="Que no se te vuelva a dañar la comida ni se te olvide nada en el mercado.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f1;--card:#ffffff;--ink:#0f2419;--mid:#4d6157;--low:#7b8d84;--line:#e1e9e1;--soft:#ecfdf3;--green:#16a34a;--teal:#0f766e;--amber:#f59e0b;--red:#dc2626;--orange:#ea580c;--shadow:0 6px 20px rgba(15,36,25,.07);--in:#f7faf6}
+body.dark{--bg:#06120d;--card:#0d1e17;--ink:#ecfdf5;--mid:#a3bdb1;--low:#6f8a7e;--line:#1b3328;--soft:#0f2a1f;--shadow:0 6px 20px rgba(0,0,0,.35);--in:#0a1913}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:calc(78px + env(safe-area-inset-bottom));transition:background .25s}
+button,input,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* Encabezado */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 4px 18px rgba(15,118,110,.25)}
+.topin{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topin img{width:38px;height:38px;border-radius:11px;background:#fff2}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:16px;font-weight:900;letter-spacing:.6px;line-height:1.1}
+.brand small{display:block;font-size:11.5px;opacity:.88;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hpill.ic{padding:6px 9px}
+.sync{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+main{max-width:620px;margin:0 auto;padding:14px 14px 6px}
+/* Tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card h3 .more{margin-left:auto;font-size:12px;color:var(--teal);font-weight:800;background:none;border:0;cursor:pointer;padding:0}
+body.dark .card h3 .more{color:#5eead4}
+.hello{margin:2px 2px 12px}
+.hello h2{margin:0;font-size:21px;font-weight:900}
+.hello p{margin:2px 0 0;color:var(--mid);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+.kpi .n{font-size:26px;font-weight:900;line-height:1}
+.kpi .t{font-size:12.5px;color:var(--mid);font-weight:800;margin-top:4px}
+.kpi.r .n{color:var(--red)} .kpi.o .n{color:var(--orange)} .kpi.g .n{color:var(--green)} .kpi.b .n{color:var(--teal)}
+body.dark .kpi.b .n{color:#5eead4}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qb{border:0;border-radius:16px;padding:12px 6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qb span{font-size:24px}
+/* Botones */
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;font-size:14.5px;background:var(--green);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:11px}
+.btn.ghost{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.btn.wa{background:#22c55e}
+.btn.red{background:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Listas */
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .em{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.li .tx{flex:1;min-width:0;cursor:pointer}
+.li .tx b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{display:block;color:var(--mid);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--in);font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.qty .v{min-width:44px;text-align:center;font-weight:900;font-size:14px}
+.qty .v small{display:block;font-size:10.5px;color:var(--low);font-weight:800}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;margin-right:4px}
+.tag.r{background:#fee2e2;color:#b91c1c}.tag.o{background:#ffedd5;color:#c2410c}.tag.y{background:#fef3c7;color:#a16207}.tag.g{background:#dcfce7;color:#15803d}.tag.b{background:#ccfbf1;color:#0f766e}.tag.k{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mid);padding:18px 8px}
+.empty .big{font-size:46px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.in{width:100%;border:1px solid var(--line);background:var(--in);border-radius:13px;padding:11px 12px;font-size:15px;outline:none}
+.in:focus{border-color:var(--green)}
+.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mid);margin:10px 2px 5px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hint{color:var(--mid);font-size:13.5px;margin:4px 0 10px}
+.fab{position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(15,118,110,.4);cursor:pointer}
+/* Mercado */
+.mk{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.mk:first-of-type{border-top:0}
+.ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--green);background:transparent;flex:none;cursor:pointer;font-size:17px;color:#fff;font-weight:900}
+.mk.ok .ck{background:var(--green)}
+.mk.ok .tx b{text-decoration:line-through;opacity:.6}
+.mk .tx{flex:1;min-width:0;cursor:pointer}
+.mk .tx b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .tx small{color:var(--mid);font-size:12.5px}
+.mk .pr{font-weight:900;font-size:13.5px;color:var(--teal);flex:none}
+body.dark .mk .pr{color:#5eead4}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;font-size:13.5px}
+.tot b{font-size:18px}
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+/* Barra de planes */
+.planbar{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:18px;padding:12px 14px;margin:6px 0 14px;color:#7c2d12}
+body.dark .planbar{background:linear-gradient(135deg,#2a1a07,#2b2008);border-color:#5b4310;color:#fde68a}
+.planbar div{flex:1}.planbar b{display:block;font-weight:900}.planbar span{font-size:12.5px;opacity:.85}
+.pend{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.okbox{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+body.dark .pend{background:#2b2008;border-color:#5b4310;color:#fde68a}
+body.dark .okbox{background:#0f2a1f;border-color:#166534;color:#bbf7d0}
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+nav.tabs .in2{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{border:0;background:none;padding:5px 2px;border-radius:12px;font-size:11px;font-weight:800;color:var(--low);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+nav.tabs button span{font-size:21px;filter:grayscale(.6);opacity:.75}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+body.dark nav.tabs button.on{color:#5eead4}
+nav.tabs button.on span{filter:none;opacity:1}
+nav.tabs i{position:absolute;top:1px;right:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:999px;padding:0 5px;min-width:16px;line-height:16px}
+/* Bienvenida */
+.welcome{text-align:center;padding:10px 4px}
+.welcome img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(15,118,110,.3);margin:8px auto 10px;display:block}
+.welcome h1{margin:0;font-size:25px;font-weight:900}
+.welcome .sub{color:var(--mid);margin:6px auto 16px;max-width:420px}
+.wsteps{display:grid;gap:8px;text-align:left;margin:0 0 16px}
+.wsteps div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.wsteps span{font-size:22px}
+/* Hoja inferior */
+.scrim{position:fixed;inset:0;background:rgba(3,10,7,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+.sheet h3{margin:0 0 6px;font-size:19px;font-weight:900}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.acts{display:flex;gap:8px;margin-top:14px}.acts>*{flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.cg{border:1px solid var(--line);background:var(--in);border-radius:13px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;text-align:center}
+.cg span{font-size:24px}
+.cg.on{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 2px var(--green)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--in)}
+.plan.pro{border:2px solid var(--amber);background:linear-gradient(180deg,#fffbeb,var(--in))}
+body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
+.plan h5{margin:0;font-size:15px;font-weight:900}
+.plan .pr{font-size:21px;font-weight:900;margin:4px 0 6px}
+.plan .pr small{display:block;font-size:11px;color:var(--mid);font-weight:800}
+.plan ul{margin:0;padding:0;list-style:none;font-size:12.5px}
+.plan li{padding:2px 0}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:900;letter-spacing:2px;text-align:center;background:var(--soft);border:2px dashed var(--green);border-radius:14px;padding:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f2419;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#0f766e)}
+/* Guía */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.on{display:block}
+.tblock{position:absolute;inset:0}
+.tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,12,8,.74);border:2px solid #fbbf24;transition:all .3s;pointer-events:none}
+.tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#0f2419;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
+.ttip .tstep{font-size:11px;font-weight:900;color:#0f766e;letter-spacing:1px;text-transform:uppercase}
+.ttip h5{margin:4px 0 6px;font-size:18px;font-weight:900}
+.ttip .big{font-size:42px;text-align:center;margin:4px 0}
+.ttip p{margin:0;font-size:14.5px;line-height:1.5;color:#3d5148}
+.tacts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tskip{margin-right:auto;background:none;border:0;color:#7b8d84;font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+.tb{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:#ecfdf3;color:#0f766e;cursor:pointer}
+.tb.tn{background:#16a34a;color:#fff;margin-left:auto}
+.tdots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#d1e0d6}
+.tdots i.on{background:#16a34a;width:16px;border-radius:9px}
+/* Pie de página DL COMPANY */
+footer.dlf{background:#0b0d11!important;color:#cbd5e1!important;text-align:center!important;padding:34px 20px 30px!important;border-top:1px solid #1f2937!important;margin-top:28px!important;display:block!important}
+footer.dlf .dlf-logo{width:120px;height:120px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid #1f2937;cursor:pointer}
+footer.dlf .dlf-by{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;margin:0 0 10px;line-height:1.6}
+footer.dlf .dlf-by strong{color:#fff;font-weight:900;letter-spacing:1.2px;display:inline-block;white-space:nowrap}
+footer.dlf .dlf-tag{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.3)}
+footer.dlf .dlf-slogan{margin:4px auto 12px;max-width:520px;font-size:17px;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.2px}
+footer.dlf .dlf-slogan span{background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.dlf .dlf-desc{font-size:12.5px;line-height:1.65;color:#94a3b8;max-width:620px;margin:0 auto 16px}
+footer.dlf .dlf-desc b{color:#e2e8f0}
+footer.dlf .dlf-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+footer.dlf .dlf-btns a,footer.dlf .dlf-btns button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.1);color:#38bdf8!important;font:inherit;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;line-height:1;cursor:pointer}
+footer.dlf .dlf-btns a.dlf-site{border-color:#a78bfa;color:#c4b5fd!important;background:rgba(167,139,250,.1)}
+footer.dlf .dlf-social{margin:0 0 18px}
+footer.dlf .dlf-social p,footer.dlf .dlf-apps p{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#64748b}
+footer.dlf .dlf-social div{display:flex;justify-content:center;gap:12px}
+footer.dlf .dlf-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important}
+footer.dlf .dlf-social svg{width:19px;height:19px}
+footer.dlf .dlf-apps{max-width:620px;margin:0 auto 18px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid #1f2937}
+footer.dlf .dlf-apps div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer.dlf .dlf-apps a{padding:7px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none!important}
+footer.dlf .dlf-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+footer.dlf .dlf-legal a{color:#38bdf8!important;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:underline!important;text-underline-offset:3px}
+footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <img src="icon-192.png" alt="">
+    <div class="brand"><b>DL DESPENSA</b><small id="hogarTxt">El inventario de tu casa</small></div>
+    <button class="hpill" id="guiaBtn" type="button" aria-label="Ver la guía">🧭 Guía</button>
+    <button class="hpill ic" id="temaBtn" type="button" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<main id="main"><div id="view"></div>
+  <div class="planbar" id="planBar">
+    <div><b id="planBarT">Plan Gratis</b><span id="planBarS"></span></div>
+    <button class="btn gold sm" id="plansBtn" type="button">👑 Ver planes</button>
+  </div>
+</main>
+
+<footer class="dlf">
+  <img class="dlf-logo" id="dlfLogo" src="dl-company.png" alt="DL COMPANY -TECHNOLOGY-" onerror="this.style.display='none'">
+  <p class="dlf-by">Desarrollado y administrado por <strong>DL COMPANY -TECHNOLOGY-</strong></p>
+  <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
+  <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
+  <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
+  <p class="dlf-desc"><b>DL DESPENSA</b> lleva ese mismo control de inventario a tu casa: sabes <b>qué tienes</b> en la nevera, la alacena y el aseo, te avisa <b>qué se va a vencer</b> para que lo uses primero, arma sola tu <b>lista de mercado</b> con lo que se está acabando, te deja <b>compartirla en vivo con tu familia</b>, suma lo que <b>gastas en mercado</b> cada mes y te muestra cuánta plata se pierde en comida dañada para que deje de pasar.</p>
+  <div class="dlf-btns">
+    <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20DESPENSA.%20Necesito%20ayuda%20con%20DL%20DESPENSA" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
+    <button type="button" id="fPlans">👑 Planes y precios</button>
+    <button type="button" id="fInstall" class="hidden">📲 Descargar app</button>
+    <a class="dlf-site" href="https://dl-company-technology.github.io/" target="_blank" rel="noopener">🌐 Conoce DL COMPANY</a>
+  </div>
+  <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
+  <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
+  <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
+  <p class="dlf-copy">DL DESPENSA v1.0 · El inventario de tu casa © <span id="year">2026</span></p>
+</footer>
+
+<nav class="tabs" id="tabs"><div class="in2">
+  <button type="button" data-tab="inicio" id="tabInicio"><span>🏠</span>Inicio</button>
+  <button type="button" data-tab="despensa" id="tabDespensa"><span>🥫</span>Despensa</button>
+  <button type="button" data-tab="mercado" id="tabMercado"><span>🛒</span>Mercado<i id="bMer" class="hidden"></i></button>
+  <button type="button" data-tab="vence" id="tabVence"><span>⏰</span>Vence<i id="bVen" class="hidden"></i></button>
+  <button type="button" data-tab="mas" id="tabMas"><span>⚙️</span>Más</button>
+</div></nav>
+<button class="fab hidden" id="fab" type="button" aria-label="Agregar producto">＋</button>
+
+<datalist id="catDL"></datalist>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
+
+<script>
+"use strict";
+const CFG = {
+  SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
+  SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
+  WHATSAPP: "573218641539",
+  PRECIO_PRO: 20000,     // Colombia (pesos, pago único)
+  PRECIO_USD: 6,         // Resto de Latinoamérica (dólares, pago único)
+  // Enlace de pago de Dodo Payments para "DL DESPENSA PRO". Si está vacío, el botón abre WhatsApp.
+  DODO_LINK: "",
+  GRATIS: { productos: 30, compras: 3 }
+};
+const APP = "DL DESPENSA";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const keyDe = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const hoy = () => keyDe(new Date());
+const masDias = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return keyDe(d); };
+const fmt = n => Number(n || 0).toLocaleString("es-CO");
+const plata = n => "$" + fmt(Math.round(n || 0));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; };
+const qtxt = n => { n = Math.round(n * 100) / 100; return String(n).replace(".", ","); };
+const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
+const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const PAISES = [
+  ["", [["🇨🇴", "Colombia"], ["🇺🇸", "Estados Unidos"]]],
+  ["Centroamérica", [["🇬🇹", "Guatemala"], ["🇧🇿", "Belice"], ["🇸🇻", "El Salvador"], ["🇭🇳", "Honduras"], ["🇳🇮", "Nicaragua"], ["🇨🇷", "Costa Rica"], ["🇵🇦", "Panamá"]]],
+  ["Norteamérica y Caribe", [["🇲🇽", "México"], ["🇩🇴", "República Dominicana"], ["🇵🇷", "Puerto Rico"]]],
+  ["Suramérica", [["🇻🇪", "Venezuela"], ["🇪🇨", "Ecuador"], ["🇵🇪", "Perú"], ["🇧🇴", "Bolivia"], ["🇨🇱", "Chile"], ["🇦🇷", "Argentina"], ["🇵🇾", "Paraguay"], ["🇺🇾", "Uruguay"]]],
+  ["Otro", [["🌎", "Otro país"]]]
+];
+function paisGuardado() { try { return localStorage.getItem("dldes_pais") || (EN_CO ? "Colombia" : "Otro país"); } catch (e) { return EN_CO ? "Colombia" : "Otro país"; } }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+
+// ================= LUGARES Y CATÁLOGO =================
+const LUGARES = [
+  { id: "nevera", n: "Nevera", e: "🧊" },
+  { id: "congelador", n: "Congelador", e: "❄️" },
+  { id: "alacena", n: "Alacena", e: "🥫" },
+  { id: "frutas", n: "Frutas y verduras", e: "🥕" },
+  { id: "aseo", n: "Aseo", e: "🧼" },
+  { id: "otros", n: "Otros", e: "📦" }
+];
+const lugar = id => LUGARES.find(l => l.id === id) || LUGARES[5];
+const UNIDADES = ["und", "kg", "lb", "g", "L", "ml", "paquete", "bolsa", "lata", "botella", "caja", "rollo", "docena"];
+// [nombre, emoji, lugar, unidad, días que dura aprox. (0 = no se vence pronto)]
+const CATALOGO = [
+  ["Arroz", "🍚", "alacena", "kg", 0], ["Aceite", "🫒", "alacena", "botella", 0], ["Azúcar", "🧂", "alacena", "kg", 0], ["Panela", "🟫", "alacena", "und", 0],
+  ["Sal", "🧂", "alacena", "kg", 0], ["Café", "☕", "alacena", "paquete", 0], ["Chocolate", "🍫", "alacena", "paquete", 0], ["Fríjoles", "🫘", "alacena", "lb", 0],
+  ["Lentejas", "🫘", "alacena", "lb", 0], ["Pasta", "🍝", "alacena", "paquete", 0], ["Harina de maíz", "🌽", "alacena", "paquete", 0], ["Atún", "🐟", "alacena", "lata", 0],
+  ["Avena", "🥣", "alacena", "paquete", 0], ["Galletas", "🍪", "alacena", "paquete", 0], ["Pan", "🍞", "alacena", "paquete", 5], ["Salsa de tomate", "🥫", "alacena", "und", 0],
+  ["Mayonesa", "🥫", "alacena", "und", 0], ["Leche en polvo", "🥛", "alacena", "bolsa", 0], ["Cereal", "🥣", "alacena", "caja", 0],
+  ["Leche", "🥛", "nevera", "bolsa", 7], ["Huevos", "🥚", "nevera", "und", 21], ["Queso", "🧀", "nevera", "und", 10], ["Mantequilla", "🧈", "nevera", "und", 30],
+  ["Yogur", "🥛", "nevera", "und", 10], ["Jamón", "🥓", "nevera", "paquete", 7], ["Salchichas", "🌭", "nevera", "paquete", 10], ["Arepas", "🫓", "nevera", "paquete", 7],
+  ["Pollo", "🍗", "nevera", "lb", 2], ["Carne de res", "🥩", "nevera", "lb", 3], ["Carne de cerdo", "🥩", "nevera", "lb", 3], ["Pescado", "🐟", "nevera", "lb", 2],
+  ["Kumis", "🥛", "nevera", "und", 8], ["Pollo congelado", "🍗", "congelador", "lb", 90], ["Carne congelada", "🥩", "congelador", "lb", 90], ["Helado", "🍦", "congelador", "und", 60],
+  ["Papa", "🥔", "frutas", "kg", 20], ["Plátano", "🍌", "frutas", "und", 6], ["Banano", "🍌", "frutas", "und", 5], ["Tomate", "🍅", "frutas", "lb", 7],
+  ["Cebolla cabezona", "🧅", "frutas", "lb", 20], ["Cebolla larga", "🌱", "frutas", "und", 7], ["Zanahoria", "🥕", "frutas", "lb", 14], ["Aguacate", "🥑", "frutas", "und", 4],
+  ["Limón", "🍋", "frutas", "und", 14], ["Yuca", "🌿", "frutas", "kg", 4], ["Lechuga", "🥬", "frutas", "und", 5], ["Cilantro", "🌿", "frutas", "und", 5],
+  ["Ajo", "🧄", "frutas", "und", 30], ["Pimentón", "🫑", "frutas", "und", 7], ["Mango", "🥭", "frutas", "und", 5], ["Naranja", "🍊", "frutas", "und", 14],
+  ["Manzana", "🍎", "frutas", "und", 20], ["Fresas", "🍓", "frutas", "caja", 4], ["Mora", "🫐", "frutas", "lb", 4], ["Guayaba", "🍈", "frutas", "und", 5],
+  ["Papel higiénico", "🧻", "aseo", "rollo", 0], ["Jabón de loza", "🧽", "aseo", "und", 0], ["Detergente", "🧺", "aseo", "kg", 0], ["Jabón de baño", "🧼", "aseo", "und", 0],
+  ["Crema dental", "🪥", "aseo", "und", 0], ["Shampoo", "🧴", "aseo", "und", 0], ["Blanqueador", "🧪", "aseo", "botella", 0], ["Desodorante", "🧴", "aseo", "und", 0],
+  ["Toallas de cocina", "🧻", "aseo", "rollo", 0], ["Bolsas de basura", "🗑️", "aseo", "paquete", 0], ["Suavizante", "🧺", "aseo", "botella", 0],
+  ["Agua", "💧", "otros", "botella", 0], ["Gaseosa", "🥤", "otros", "botella", 0], ["Comida de mascota", "🐾", "otros", "kg", 0], ["Pañales", "👶", "otros", "paquete", 0]
+];
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const delCat = n => CATALOGO.find(c => norm(c[0]) === norm(n));
+$("#catDL").innerHTML = CATALOGO.map(c => `<option value="${esc(c[0])}">`).join("");
+
+// ================= ESTADO (en este celular; si hay hogar, también en la nube) =================
+const KEY = "dldespensa_v1";
+let S = null;
+function nuevoEstado() {
+  return { v: 1, setup: false, device: "dd-" + uid() + uid(), meta: { nombre: "", t: 0 },
+    productos: [], lista: [], compras: [], perdidas: [],
+    pro: null, hogar: null, ajustes: { tema: "", avisoDia: "" } };
+}
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  const base = nuevoEstado();
+  if (!S || typeof S !== "object") S = base;
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
+}
+let syncTimer = null;
+function guardar(compartido) {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); }
+  if (compartido !== false && S.hogar) { S.hogar.sucio = true; clearTimeout(syncTimer); syncTimer = setTimeout(subir, 1200); }
+}
+const vivos = arr => arr.filter(x => !x.x);
+const P = () => vivos(S.productos);
+const L = () => vivos(S.lista);
+function tocar(o) { o.t = Date.now(); return o; }
+const esPro = () => !!(S.pro || S.hogar);
+
+// ================= VENCIMIENTOS Y CANTIDADES =================
+function diasPara(f) { if (!f) return null; const a = new Date(f + "T12:00"), b = new Date(hoy() + "T12:00"); return Math.round((a - b) / 864e5); }
+function venTag(p) {
+  const d = diasPara(p.ven); if (d === null) return "";
+  const est = p.vest ? " aprox." : "";
+  if (d < 0) return `<span class="tag r">Vencido hace ${-d} día${d === -1 ? "" : "s"}</span>`;
+  if (d === 0) return `<span class="tag r">Vence hoy${est}</span>`;
+  if (d === 1) return `<span class="tag o">Vence mañana${est}</span>`;
+  if (d <= 3) return `<span class="tag o">Vence en ${d} días${est}</span>`;
+  if (d <= 7) return `<span class="tag y">Vence en ${d} días${est}</span>`;
+  return `<span class="tag k">Vence ${new Date(p.ven + "T12:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" })}${est}</span>`;
+}
+const pronto = () => P().filter(p => p.q > 0 && p.ven && diasPara(p.ven) <= 3).sort((a, b) => a.ven.localeCompare(b.ven));
+const bajos = () => P().filter(p => p.q <= (p.min || 0)).sort((a, b) => a.q - b.q);
+function stockTag(p) {
+  if (p.q <= 0) return `<span class="tag r">Se acabó</span>`;
+  if (p.q <= (p.min || 0)) return `<span class="tag o">Queda poco</span>`;
+  return "";
+}
+function enLista(p) { return L().some(i => i.pid === p.id && !i.ok); }
+function sugerida(p) { return Math.max(1, (p.ideal || Math.max((p.min || 0) * 2, 1)) - Math.max(0, p.q)); }
+function gastoMes(off) {
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - (off || 0)); const k = keyDe(d).slice(0, 7);
+  return vivos(S.compras).filter(c => keyDe(new Date(c.f)).slice(0, 7) === k).reduce((s, c) => s + num(c.tot), 0);
+}
+function perdidoMes() { const k = hoy().slice(0, 7); return vivos(S.perdidas).filter(c => keyDe(new Date(c.f)).slice(0, 7) === k).reduce((s, c) => s + num(c.val), 0); }
+
+// ================= HOJAS (ventanas) =================
+let sheetClose = null;
+function openSheet(html, onMount, onClose) {
+  $("#sheet").innerHTML = html; $("#scrim").classList.add("on"); sheetClose = onClose || null;
+  if (onMount) onMount($("#sheet"));
+}
+function closeSheet() { $("#scrim").classList.remove("on"); const f = sheetClose; sheetClose = null; if (f) f(); }
+$("#scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+function confirmar(titulo, msg, si, clase) {
+  return new Promise(res => {
+    openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn ${clase || ""}" data-y>${si || "Sí"}</button></div>`,
+      sh => { sh.querySelector("[data-n]").onclick = () => closeSheet(); sh.querySelector("[data-y]").onclick = () => { sheetClose = null; closeSheet(); res(true); }; },
+      () => res(false));
+  });
+}
+function avisar(titulo, msg) {
+  return new Promise(res => openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><button class="btn wide" data-y>Entendido</button>`,
+    sh => sh.querySelector("[data-y]").onclick = () => closeSheet(), () => res()));
+}
+
+// ================= RENDER =================
+let tab = "inicio", filtro = "todo", busca = "";
+function go(t) { tab = t; render(); scrollTo({ top: 0, behavior: "smooth" }); }
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+function render() {
+  aplicarTema();
+  const setup = S.setup;
+  $("#tabs").classList.toggle("hidden", !setup);
+  $("#planBar").classList.toggle("hidden", !setup);
+  $("#fab").classList.toggle("hidden", !setup || tab !== "despensa");
+  $("#hogarTxt").innerHTML = setup ? `${esc(S.meta.nombre || "Mi casa")}${S.hogar ? ` <span class="sync">👨‍👩‍👧 en familia</span>` : ""}` : "El inventario de tu casa";
+  if (!setup) { $("#view").innerHTML = vistaBienvenida(); montarBienvenida(); return; }
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const nm = L().filter(i => !i.ok).length, nv = pronto().length;
+  $("#bMer").textContent = nm; $("#bMer").classList.toggle("hidden", !nm);
+  $("#bVen").textContent = nv; $("#bVen").classList.toggle("hidden", !nv);
+  const pro = esPro();
+  $("#planBarT").textContent = pro ? (S.hogar && !S.pro ? "👑 PRO del hogar" : "👑 Plan PRO") : "Plan Gratis";
+  $("#planBarS").textContent = pro ? "Todo ilimitado y despensa en familia" : `${P().length} de ${CFG.GRATIS.productos} productos · sin despensa en familia`;
+  $("#plansBtn").textContent = pro ? "Ver mi plan" : "👑 Ver planes";
+  const v = { inicio: vistaInicio, despensa: vistaDespensa, mercado: vistaMercado, vence: vistaVence, mas: vistaMas }[tab] || vistaInicio;
+  $("#view").innerHTML = v();
+  montar();
+}
+
+// ---------- Bienvenida ----------
+function vistaBienvenida() {
+  return `<div class="welcome">
+    <img src="icon-512.png" alt="DL DESPENSA">
+    <h1>Bienvenido a DL DESPENSA</h1>
+    <p class="sub">Que no se te vuelva a dañar la comida ni se te olvide nada en el mercado.</p>
+    <div class="wsteps">
+      <div><span>🥫</span>Sabes qué hay en tu nevera, alacena y aseo sin abrirlas</div>
+      <div><span>⏰</span>Te avisa qué se va a vencer para que lo uses primero</div>
+      <div><span>🛒</span>Arma sola la lista del mercado con lo que se acabó</div>
+      <div><span>👨‍👩‍👧</span>Compártela en vivo: el que va al súper va tachando y todos lo ven</div>
+    </div>
+    <div class="card" style="text-align:left">
+      <label class="fl" for="wNombre">🏠 ¿Cómo se llama tu hogar?</label>
+      <input class="in" id="wNombre" maxlength="40" placeholder="Ej: Casa de los Benjumea">
+      <button class="btn wide" id="wEmpezar" style="margin-top:12px">🥫 Crear mi despensa</button>
+      <button class="btn ghost wide" id="wUnirme" style="margin-top:8px">👨‍👩‍👧 Unirme a la despensa de mi familia</button>
+      <p class="hint" style="margin:10px 0 0;font-size:12.5px">No necesitas crear cuenta ni dar tu correo. Tus datos se guardan en este celular.</p>
+    </div>
+  </div>`;
+}
+function montarBienvenida() {
+  $("#wEmpezar").onclick = () => {
+    S.meta = tocar({ nombre: $("#wNombre").value.trim() || "Mi casa" });
+    S.setup = true; guardar(); tab = "inicio"; render();
+    visita("cuenta");
+    if (TOUR) endTour();
+    setTimeout(() => inventarioRapido(true), 250);
+  };
+  $("#wUnirme").onclick = () => unirseHogar();
+}
+
+// ---------- Inicio ----------
+function saludo() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
+function filaProd(p, extra) {
+  return `<div class="li" data-p="${p.id}"><div class="em">${p.e || lugar(p.l).e}</div>
+    <div class="tx" data-edit="${p.id}"><b>${esc(p.n)}</b><small>${extra || ""}</small></div>
+    <div class="qty"><button type="button" data-menos="${p.id}" aria-label="Quitar uno">−</button><div class="v">${qtxt(p.q)}<small>${esc(p.un)}</small></div><button type="button" data-mas="${p.id}" aria-label="Agregar uno">+</button></div></div>`;
+}
+function vistaInicio() {
+  const pr = pronto(), bj = bajos(), nm = L().filter(i => !i.ok).length, gm = gastoMes(0), perd = perdidoMes();
+  const vencidos = pr.filter(p => diasPara(p.ven) < 0).length;
+  return `<div class="hello"><h2>${saludo()} 👋</h2><p>${P().length ? `Tienes <b>${P().filter(p => p.q > 0).length}</b> productos en ${esc(S.meta.nombre || "tu casa")}.` : "Empieza agregando lo que tienes en casa."}</p></div>
+  <div class="kpis" id="kpis">
+    <button class="kpi ${pr.length ? "r" : "g"}" data-go="vence"><div class="n">${pr.length}</div><div class="t">⏰ Por vencer${vencidos ? ` · ${vencidos} vencido${vencidos > 1 ? "s" : ""}` : ""}</div></button>
+    <button class="kpi ${bj.length ? "o" : "g"}" data-go="despensa"><div class="n">${bj.length}</div><div class="t">📉 Se acabaron o queda poco</div></button>
+    <button class="kpi b" data-go="mercado"><div class="n">${nm}</div><div class="t">🛒 En la lista del mercado</div></button>
+    <button class="kpi b" data-go="mas" data-gastos="1"><div class="n" style="font-size:20px">${plata(gm)}</div><div class="t">💰 Mercado este mes</div></button>
+  </div>
+  <div class="quick" id="quick">
+    <button class="qb" id="qAdd"><span>➕</span>Agregar producto</button>
+    <button class="qb" id="qAuto"><span>✨</span>Armar lista</button>
+    <button class="qb" id="qRapido"><span>⚡</span>Inventario rápido</button>
+  </div>
+  ${pr.length ? `<div class="card"><h3>⏰ Úsalo primero <button class="more" data-go="vence">Ver todo ›</button></h3>${pr.slice(0, 5).map(p => filaProd(p, venTag(p))).join("")}</div>` : ""}
+  ${bj.length ? `<div class="card"><h3>📉 Se está acabando <button class="more" id="hAuto">Agregar a la lista ›</button></h3>${bj.slice(0, 5).map(p => filaProd(p, stockTag(p) + (enLista(p) ? `<span class="tag b">🛒 En la lista</span>` : ""))).join("")}</div>` : ""}
+  ${perd > 0 ? `<div class="card"><h3>🗑️ Plata perdida este mes</h3><p class="hint" style="margin:0">Se han dañado productos por <b style="color:var(--red)">${plata(perd)}</b>. Revisa la pestaña <b>Vence</b> cada día y usa primero lo que está por vencerse.</p></div>` : ""}
+  ${!P().length ? `<div class="card empty"><div class="big">🥫</div><p>Tu despensa está vacía.<br>Toca <b>⚡ Inventario rápido</b> y marca lo que tienes en casa.</p></div>` : ""}
+  ${!pr.length && !bj.length && P().length ? `<div class="card empty"><div class="big">✅</div><p>Todo en orden: nada por vencer y nada se ha acabado.</p></div>` : ""}`;
+}
+
+// ---------- Despensa ----------
+function vistaDespensa() {
+  const lista = P().filter(p => (filtro === "todo" || (filtro === "poco" ? p.q <= (p.min || 0) : p.l === filtro)) && (!busca || norm(p.n).includes(norm(busca))))
+    .sort((a, b) => (a.q > 0) - (b.q > 0) || a.n.localeCompare(b.n, "es"));
+  const cuenta = id => P().filter(p => p.l === id).length;
+  return `<div class="search"><input class="in" id="busca" placeholder="🔎 Buscar en mi despensa" value="${esc(busca)}"></div>
+  <div class="chips" id="chips">
+    <button class="chip ${filtro === "todo" ? "on" : ""}" data-f="todo">Todo · ${P().length}</button>
+    <button class="chip ${filtro === "poco" ? "on" : ""}" data-f="poco">📉 Queda poco · ${bajos().length}</button>
+    ${LUGARES.map(l => `<button class="chip ${filtro === l.id ? "on" : ""}" data-f="${l.id}">${l.e} ${l.n} · ${cuenta(l.id)}</button>`).join("")}
+  </div>
+  <div class="card" id="listaDes">${lista.length ? lista.map(p => filaProd(p, [lugar(p.l).e + " " + lugar(p.l).n, stockTag(p), venTag(p), enLista(p) ? `<span class="tag b">🛒</span>` : ""].filter(Boolean).join(" "))).join("") :
+    `<div class="empty"><div class="big">${busca ? "🔎" : "🥫"}</div><p>${busca ? "No encontramos ese producto." : "Aún no hay productos aquí."}</p><button class="btn sm" id="eRapido">⚡ Inventario rápido</button></div>`}</div>
+  ${!esPro() ? `<p class="hint" style="text-align:center">Plan Gratis: ${P().length} de ${CFG.GRATIS.productos} productos.</p>` : ""}`;
+}
+
+// ---------- Mercado ----------
+function vistaMercado() {
+  const items = L(), pend = items.filter(i => !i.ok), car = items.filter(i => i.ok);
+  const totEst = items.reduce((s, i) => s + num(i.pr) * (num(i.q) || 1), 0), totCar = car.reduce((s, i) => s + num(i.pr) * (num(i.q) || 1), 0);
+  const fila = i => `<div class="mk ${i.ok ? "ok" : ""}"><button class="ck" type="button" data-ck="${i.id}" aria-label="Marcar">${i.ok ? "✓" : ""}</button>
+    <div class="tx" data-ei="${i.id}"><b>${i.e || "🛒"} ${esc(i.n)}</b><small>${qtxt(i.q || 1)} ${esc(i.un || "und")}${i.pr ? ` · ${plata(i.pr)} c/u` : " · toca para poner precio"}</small></div>
+    ${i.pr ? `<div class="pr">${plata(num(i.pr) * (num(i.q) || 1))}</div>` : ""}</div>`;
+  return `<div class="card">
+    <h3>🛒 Lista del mercado ${S.hogar ? `<span class="tag g" style="margin-left:auto">👨‍👩‍👧 En vivo con tu familia</span>` : ""}</h3>
+    <div class="addrow"><input class="in" id="miIn" list="catDL" placeholder="Agregar a la lista… (ej: Leche)" maxlength="40"><button class="btn" id="miBtn" style="flex:none">＋</button></div>
+    <button class="btn teal wide" id="btnAuto">✨ Agregar lo que se acabó (${bajos().filter(p => !enLista(p)).length})</button>
+  </div>
+  <div class="card">
+    <h3>📝 Por comprar · ${pend.length}</h3>
+    ${pend.length ? pend.map(fila).join("") : `<div class="empty"><div class="big">🧺</div><p>No hay nada pendiente. Toca <b>✨ Agregar lo que se acabó</b> o escribe arriba.</p></div>`}
+  </div>
+  ${car.length ? `<div class="card"><h3>✅ En el carrito · ${car.length}</h3>${car.map(fila).join("")}</div>` : ""}
+  ${items.length ? `<div class="tot"><span>Total estimado</span><b>${plata(totEst)}</b></div>
+  ${car.length ? `<div class="tot"><span>En el carrito</span><b>${plata(totCar)}</b></div>` : ""}
+  <div class="grid2" style="margin-bottom:10px"><button class="btn ghost" id="btnShare">📤 Enviar por WhatsApp</button><button class="btn" id="btnFin" ${car.length ? "" : "disabled"}>✅ Terminar compra</button></div>
+  <p class="hint" style="text-align:center;font-size:12.5px">Marca lo que vas echando al carrito. Al terminar, todo pasa solo a tu despensa.</p>
+  <button class="btn ghost wide sm" id="btnVaciar">🧹 Vaciar lista</button>` : ""}`;
+}
+
+// ---------- Vence ----------
+function vistaVence() {
+  const con = P().filter(p => p.ven && p.q > 0).sort((a, b) => a.ven.localeCompare(b.ven));
+  const g = { v: [], h: [], s: [], m: [] };
+  con.forEach(p => { const d = diasPara(p.ven); (d < 0 ? g.v : d <= 1 ? g.h : d <= 7 ? g.s : g.m).push(p); });
+  const fila = p => `<div class="li"><div class="em">${p.e || lugar(p.l).e}</div><div class="tx" data-edit="${p.id}"><b>${esc(p.n)}</b><small>${qtxt(p.q)} ${esc(p.un)} · ${venTag(p)}</small></div>
+    <div class="qty"><button type="button" title="Lo usé" data-use="${p.id}">✅</button><button type="button" title="Se dañó" data-dano="${p.id}">🗑️</button></div></div>`;
+  const sec = (t, a) => a.length ? `<div class="card"><h3>${t} · ${a.length}</h3>${a.map(fila).join("")}</div>` : "";
+  return `<p class="hint">Toca <b>✅</b> cuando lo uses y <b>🗑️</b> si se dañó (así sabes cuánta plata se pierde). Las fechas que dicen <b>aprox.</b> las calcula la app al terminar la compra; tócalas para corregirlas.</p>
+    <div id="venList">${sec("❌ Vencidos", g.v)}${sec("🔥 Hoy y mañana", g.h)}${sec("⏳ Esta semana", g.s)}${sec("📅 Más adelante", g.m)}</div>
+    ${!con.length ? `<div class="card empty"><div class="big">⏰</div><p>Ningún producto tiene fecha de vencimiento.<br>Edita un producto y ponle la fecha, o termina una compra y la app la calcula sola.</p></div>` : ""}
+    <div class="card"><h3>🔔 Avisos</h3><p class="hint" style="margin:0 0 8px">Cada día que abras la app te avisamos lo que está por vencerse.</p><button class="btn ghost wide" id="btnNotif">${typeof Notification !== "undefined" && Notification.permission === "granted" ? "✅ Avisos activados" : "🔔 Activar avisos en el celular"}</button></div>`;
+}
+
+// ---------- Más ----------
+function vistaMas() {
+  const pro = esPro(), compras = vivos(S.compras).sort((a, b) => b.f - a.f), ver = pro ? compras : compras.slice(0, CFG.GRATIS.compras);
+  const g0 = gastoMes(0), g1 = gastoMes(1), mx = Math.max(g0, g1, 1);
+  const mesN = off => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - off); return d.toLocaleDateString("es-CO", { month: "long" }); };
+  return `<div class="card" id="cHogar"><h3>👨‍👩‍👧 Despensa en familia ${pro ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>${hogarHTML()}</div>
+  <div class="card" id="cGastos"><h3>💰 Gasto en mercado</h3>
+    <div style="margin:4px 0 8px"><small style="font-weight:800;color:var(--mid)">${mesN(0)}</small> <b style="float:right">${plata(g0)}</b><div class="bar"><i style="width:${g0 * 100 / mx}%"></i></div></div>
+    <div style="margin:4px 0 8px"><small style="font-weight:800;color:var(--mid)">${mesN(1)}</small> <b style="float:right">${plata(g1)}</b><div class="bar"><i style="width:${g1 * 100 / mx}%;opacity:.55"></i></div></div>
+    ${perdidoMes() ? `<p class="hint" style="margin:6px 0 0">🗑️ Perdido por comida dañada este mes: <b style="color:var(--red)">${plata(perdidoMes())}</b></p>` : ""}
+    <h3 style="margin-top:14px;font-size:14.5px">🧾 Últimas compras</h3>
+    ${ver.length ? ver.map(c => `<div class="li"><div class="em">🧾</div><div class="tx" data-compra="${c.id}"><b>${plata(c.tot)}${c.tienda ? ` · ${esc(c.tienda)}` : ""}</b><small>${new Date(c.f).toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" })} · ${(c.items || []).length} producto${(c.items || []).length === 1 ? "" : "s"}</small></div></div>`).join("") : `<p class="hint">Aún no has terminado ninguna compra.</p>`}
+    ${!pro && compras.length > CFG.GRATIS.compras ? `<button class="btn gold wide sm" id="masHist" style="margin-top:8px">👑 Ver todo el historial con PRO</button>` : ""}
+  </div>
+  <div class="card"><h3>⚙️ Ajustes</h3>
+    <button class="btn ghost wide" id="aNombre" style="margin-bottom:8px">🏠 Nombre del hogar: ${esc(S.meta.nombre || "Mi casa")}</button>
+    <div class="grid2" style="margin-bottom:8px"><button class="btn ghost" id="aExp">💾 Copia de seguridad</button><button class="btn ghost" id="aImp">📂 Restaurar copia</button></div>
+    <button class="btn ghost wide hidden" id="aInstall" style="margin-bottom:8px">📲 Instalar la app en el celular</button>
+    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`)}">💬 Soporte por WhatsApp</a>
+    <button class="btn ghost wide sm" id="aBorrar" style="color:var(--red)">🗑️ Borrar todos los datos de este celular</button>
+  </div>`;
+}
+
+// ================= EVENTOS =================
+function montar() {
+  const V = $("#view");
+  V.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { go(b.dataset.go); if (b.dataset.gastos) setTimeout(() => { const c = $("#cGastos"); c && c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120); });
+  V.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => cambiarQ(b.dataset.mas, 1));
+  V.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => cambiarQ(b.dataset.menos, -1));
+  V.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => formProducto(b.dataset.edit));
+  const q = id => V.querySelector(id);
+  if (q("#qAdd")) q("#qAdd").onclick = () => formProducto();
+  if (q("#qAuto")) q("#qAuto").onclick = () => { autoLista(); go("mercado"); };
+  if (q("#hAuto")) q("#hAuto").onclick = () => { autoLista(); go("mercado"); };
+  if (q("#qRapido")) q("#qRapido").onclick = () => inventarioRapido();
+  if (q("#eRapido")) q("#eRapido").onclick = () => inventarioRapido();
+  if (q("#busca")) { const i = q("#busca"); i.oninput = () => { busca = i.value; const pos = i.selectionStart; render(); const n = $("#busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  V.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+  // Mercado
+  if (q("#miBtn")) {
+    const add = () => { const v = q("#miIn").value.trim(); if (!v) return; agregarALista(v); render(); setTimeout(() => $("#miIn") && $("#miIn").focus(), 50); };
+    q("#miBtn").onclick = add; q("#miIn").onkeydown = e => { if (e.key === "Enter") add(); };
+    q("#btnAuto").onclick = () => { const n = autoLista(); toast(n ? `✨ ${n} producto${n > 1 ? "s" : ""} agregado${n > 1 ? "s" : ""}` : "No hay nada acabado por agregar"); render(); };
+  }
+  V.querySelectorAll("[data-ck]").forEach(b => b.onclick = () => { const i = S.lista.find(x => x.id === b.dataset.ck); if (!i) return; i.ok = !i.ok; tocar(i); vibrar(15); guardar(); render(); });
+  V.querySelectorAll("[data-ei]").forEach(b => b.onclick = () => formItem(b.dataset.ei));
+  if (q("#btnShare")) q("#btnShare").onclick = compartirLista;
+  if (q("#btnFin")) q("#btnFin").onclick = terminarCompra;
+  if (q("#btnVaciar")) q("#btnVaciar").onclick = async () => { if (await confirmar("🧹 Vaciar lista", "Se borrarán todos los productos de la lista del mercado.", "Vaciar", "red")) { S.lista.forEach(i => { if (!i.x) { i.x = 1; tocar(i); } }); guardar(); render(); } };
+  // Vence
+  V.querySelectorAll("[data-use]").forEach(b => b.onclick = () => usado(b.dataset.use));
+  V.querySelectorAll("[data-dano]").forEach(b => b.onclick = () => danado(b.dataset.dano));
+  if (q("#btnNotif")) q("#btnNotif").onclick = activarAvisos;
+  // Más
+  montarHogar();
+  V.querySelectorAll("[data-compra]").forEach(b => b.onclick = () => verCompra(b.dataset.compra));
+  if (q("#masHist")) q("#masHist").onclick = () => pedirPro("Con <b>PRO</b> ves todo el historial de tus compras y cuánto gastas cada mes.");
+  if (q("#aNombre")) q("#aNombre").onclick = cambiarNombre;
+  if (q("#aExp")) q("#aExp").onclick = exportar;
+  if (q("#aImp")) q("#aImp").onclick = importar;
+  if (q("#aBorrar")) q("#aBorrar").onclick = borrarTodo;
+  if (q("#aInstall") && deferredInstall) { q("#aInstall").classList.remove("hidden"); q("#aInstall").onclick = instalar; }
+}
+$("#fab").onclick = () => formProducto();
+
+// ================= PRODUCTOS =================
+function puedeAgregar(n) {
+  if (esPro() || P().length + (n || 1) <= CFG.GRATIS.productos) return true;
+  pedirPro(`El plan Gratis guarda hasta <b>${CFG.GRATIS.productos} productos</b>. Con <b>PRO</b> tienes productos ilimitados y compartes la despensa en vivo con tu familia.`);
+  return false;
+}
+function cambiarQ(id, d) {
+  const p = S.productos.find(x => x.id === id); if (!p) return;
+  const paso = ["kg", "lb", "L"].includes(p.un) ? 0.5 : 1;
+  p.q = Math.max(0, Math.round((num(p.q) + d * paso) * 100) / 100); tocar(p); vibrar(10);
+  if (p.q <= 0 && p.ven) { p.ven = ""; p.vest = false; }
+  guardar(); render();
+  if (d < 0 && p.q <= (p.min || 0) && !enLista(p)) toast(p.q <= 0 ? `Se acabó ${p.n}. Toca ✨ para agregarlo a la lista` : `Queda poco de ${p.n}`);
+}
+function formProducto(id) {
+  const p = id ? S.productos.find(x => x.id === id) : null;
+  if (!p && !puedeAgregar()) return;
+  const d = p || { n: "", e: "", l: "alacena", q: 1, un: "und", min: 0, ideal: 0, ven: "", pr: "" };
+  openSheet(`<h3>${p ? "✏️ Editar producto" : "➕ Agregar producto"}</h3>
+    <label class="fl" for="fN">Nombre</label>
+    <div class="row"><input class="in" id="fE" value="${esc(d.e)}" maxlength="4" style="flex:0 0 58px;text-align:center;font-size:20px" aria-label="Emoji" placeholder="🥫"><input class="in" id="fN" list="catDL" value="${esc(d.n)}" maxlength="40" placeholder="Ej: Arroz, Leche, Huevos"></div>
+    <div class="row"><div><label class="fl" for="fQ">Cantidad que tienes</label><input class="in" id="fQ" type="number" inputmode="decimal" min="0" step="any" value="${d.q}"></div>
+    <div><label class="fl" for="fU">Unidad</label><select class="in" id="fU">${UNIDADES.map(u => `<option ${u === d.un ? "selected" : ""}>${u}</option>`).join("")}</select></div></div>
+    <label class="fl" for="fL">¿Dónde lo guardas?</label>
+    <select class="in" id="fL">${LUGARES.map(l => `<option value="${l.id}" ${l.id === d.l ? "selected" : ""}>${l.e} ${l.n}</option>`).join("")}</select>
+    <div class="row"><div><label class="fl" for="fMin">Avisarme cuando queden</label><input class="in" id="fMin" type="number" inputmode="decimal" min="0" step="any" value="${d.min || 0}"></div>
+    <div><label class="fl" for="fId">Cantidad ideal en casa</label><input class="in" id="fId" type="number" inputmode="decimal" min="0" step="any" value="${d.ideal || ""}" placeholder="Opcional"></div></div>
+    <div class="row"><div><label class="fl" for="fV">Vence el (opcional)</label><input class="in" id="fV" type="date" value="${esc(d.ven)}"></div>
+    <div><label class="fl" for="fP">Precio c/u (opcional)</label><input class="in" id="fP" type="number" inputmode="numeric" min="0" value="${d.pr || ""}" placeholder="$"></div></div>
+    <div class="acts">${p ? `<button class="btn ghost" data-del style="flex:0 0 52px">🗑️</button><button class="btn ghost" data-lis>🛒 A la lista</button>` : `<button class="btn ghost" data-x>Cancelar</button>`}<button class="btn" data-ok>💾 Guardar</button></div>`, sh => {
+      const n = sh.querySelector("#fN");
+      n.onchange = () => { const c = delCat(n.value); if (!c || p) return; sh.querySelector("#fE").value = c[1]; sh.querySelector("#fL").value = c[2]; sh.querySelector("#fU").value = c[3]; if (c[4] && !sh.querySelector("#fV").value) sh.querySelector("#fV").value = masDias(c[4]); };
+      if (!p) setTimeout(() => n.focus(), 250);
+      const x = sh.querySelector("[data-x]"); if (x) x.onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = () => {
+        const nombre = n.value.trim(); if (!nombre) { n.focus(); toast("Escribe el nombre del producto"); return; }
+        const c = delCat(nombre), venNueva = sh.querySelector("#fV").value;
+        const datos = { n: nombre, e: sh.querySelector("#fE").value.trim() || (c ? c[1] : lugar(sh.querySelector("#fL").value).e), l: sh.querySelector("#fL").value,
+          q: Math.max(0, num(sh.querySelector("#fQ").value)), un: sh.querySelector("#fU").value, min: Math.max(0, num(sh.querySelector("#fMin").value)),
+          ideal: Math.max(0, num(sh.querySelector("#fId").value)), ven: venNueva, pr: Math.max(0, num(sh.querySelector("#fP").value)) || "" };
+        if (p) { if (venNueva !== p.ven) datos.vest = false; Object.assign(p, datos); tocar(p); }
+        else {
+          const igual = P().find(x => norm(x.n) === norm(nombre));
+          if (igual) { igual.q = num(igual.q) + datos.q; if (datos.ven) { igual.ven = datos.ven; igual.vest = false; } tocar(igual); toast(`Sumado a ${igual.n}`); }
+          else S.productos.push(tocar(Object.assign({ id: uid(), vest: false }, datos)));
+        }
+        guardar(); closeSheet(); render(); if (!p) toast("✅ Guardado");
+      };
+      const del = sh.querySelector("[data-del]");
+      if (del) del.onclick = async () => { closeSheet(); if (await confirmar("🗑️ Eliminar producto", `¿Quitar <b>${esc(p.n)}</b> de tu despensa?`, "Eliminar", "red")) { p.x = 1; tocar(p); guardar(); render(); } };
+      const lis = sh.querySelector("[data-lis]");
+      if (lis) lis.onclick = () => { if (!enLista(p)) { S.lista.push(tocar({ id: uid(), n: p.n, e: p.e, q: sugerida(p), un: p.un, pr: p.pr || "", ok: false, pid: p.id })); guardar(); } closeSheet(); toast("🛒 Agregado a la lista"); render(); };
+    });
+}
+function inventarioRapido(primeraVez) {
+  const tengo = new Set(P().map(p => norm(p.n)));
+  let sel = new Set(), f = "alacena";
+  const pintar = sh => {
+    sh.querySelector("#irChips").innerHTML = LUGARES.filter(l => l.id !== "otros" || true).map(l => `<button class="chip ${f === l.id ? "on" : ""}" data-lf="${l.id}">${l.e} ${l.n}</button>`).join("");
+    sh.querySelector("#irGrid").innerHTML = CATALOGO.filter(c => c[2] === f).map(c => { const ya = tengo.has(norm(c[0])); return `<button class="cg ${sel.has(c[0]) || ya ? "on" : ""}" data-c="${esc(c[0])}" ${ya ? "disabled" : ""}><span>${c[1]}</span>${esc(c[0])}${ya ? "<small>✓ ya está</small>" : ""}</button>`; }).join("");
+    sh.querySelector("#irOk").textContent = sel.size ? `✅ Agregar ${sel.size} producto${sel.size > 1 ? "s" : ""}` : "Listo";
+    sh.querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { f = b.dataset.lf; pintar(sh); });
+    sh.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const n = b.dataset.c; sel.has(n) ? sel.delete(n) : sel.add(n); vibrar(8); pintar(sh); });
+  };
+  openSheet(`<h3>⚡ ${primeraVez ? "¿Qué tienes en casa?" : "Inventario rápido"}</h3><p class="hint">Toca todo lo que tienes ahora. Después ajustas cantidades y fechas tocando cada producto.</p>
+    <div class="chips" id="irChips"></div><div class="cgrid" id="irGrid"></div>
+    <div class="acts"><button class="btn ghost" data-x>${primeraVez ? "Lo hago después" : "Cancelar"}</button><button class="btn" id="irOk">Listo</button></div>`, sh => {
+      pintar(sh);
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("#irOk").onclick = () => {
+        if (sel.size && !puedeAgregar(sel.size)) return;
+        sel.forEach(n => { const c = delCat(n); S.productos.push(tocar({ id: uid(), n: c[0], e: c[1], l: c[2], un: c[3], q: 1, min: 0, ideal: 0, ven: c[4] ? masDias(c[4]) : "", vest: !!c[4], pr: "" })); });
+        if (sel.size) { guardar(); toast(`✅ ${sel.size} productos agregados`); }
+        closeSheet(); render();
+      };
+    }, () => { if (primeraVez) setTimeout(() => { if (!tourVisto("app")) startTour("app"); }, 350); });
+}
+function usado(id) {
+  const p = S.productos.find(x => x.id === id); if (!p) return;
+  openSheet(`<h3>✅ ${esc(p.n)}</h3><p class="hint">¿Cuánto usaste? Te quedan <b>${qtxt(p.q)} ${esc(p.un)}</b>.</p>
+    <div class="grid2"><button class="btn ghost" data-u="1">Usé 1 ${esc(p.un)}</button><button class="btn" data-u="all">Lo usé todo</button></div>`, sh => {
+      sh.querySelectorAll("[data-u]").forEach(b => b.onclick = () => {
+        p.q = b.dataset.u === "all" ? 0 : Math.max(0, num(p.q) - 1);
+        if (p.q <= 0) { p.ven = ""; p.vest = false; }
+        tocar(p); guardar(); closeSheet(); render(); toast("👏 ¡Bien! Nada se perdió");
+      });
+    });
+}
+function danado(id) {
+  const p = S.productos.find(x => x.id === id); if (!p) return;
+  const val = Math.round(num(p.pr) * num(p.q));
+  openSheet(`<h3>🗑️ Se dañó: ${esc(p.n)}</h3><p class="hint">Anotamos cuánta plata se perdió para que veas cuánto ahorras cuando nada se daña.</p>
+    <label class="fl" for="dV">¿Cuánto valía lo que se dañó?</label><input class="in" id="dV" type="number" inputmode="numeric" min="0" value="${val || ""}" placeholder="$ (opcional)">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn red" data-ok>Se dañó todo</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = () => {
+        const v = num(sh.querySelector("#dV").value);
+        S.perdidas.push(tocar({ id: uid(), f: Date.now(), n: p.n, e: p.e, val: v }));
+        p.q = 0; p.ven = ""; p.vest = false; tocar(p); guardar(); closeSheet(); render(); toast("Anotado. ¡La próxima vez lo salvamos! 💪");
+      };
+    });
+}
+
+// ================= LISTA DEL MERCADO =================
+function agregarALista(nombre) {
+  const p = P().find(x => norm(x.n) === norm(nombre)), c = delCat(nombre);
+  if (L().some(i => !i.ok && norm(i.n) === norm(nombre))) { toast("Ya está en la lista"); return; }
+  S.lista.push(tocar({ id: uid(), n: p ? p.n : (c ? c[0] : nombre), e: p ? p.e : (c ? c[1] : "🛒"), q: p ? sugerida(p) : 1, un: p ? p.un : (c ? c[3] : "und"), pr: p && p.pr ? p.pr : "", ok: false, pid: p ? p.id : "" }));
+  guardar();
+}
+function autoLista() {
+  let n = 0;
+  bajos().forEach(p => { if (!enLista(p)) { S.lista.push(tocar({ id: uid(), n: p.n, e: p.e, q: sugerida(p), un: p.un, pr: p.pr || "", ok: false, pid: p.id })); n++; } });
+  if (n) guardar();
+  return n;
+}
+function formItem(id) {
+  const i = S.lista.find(x => x.id === id); if (!i) return;
+  openSheet(`<h3>${i.e || "🛒"} ${esc(i.n)}</h3>
+    <div class="row"><div><label class="fl" for="iQ">Cantidad</label><input class="in" id="iQ" type="number" inputmode="decimal" min="0" step="any" value="${i.q || 1}"></div>
+    <div><label class="fl" for="iU">Unidad</label><select class="in" id="iU">${UNIDADES.map(u => `<option ${u === i.un ? "selected" : ""}>${u}</option>`).join("")}</select></div></div>
+    <label class="fl" for="iP">Precio c/u (para sumar el total)</label><input class="in" id="iP" type="number" inputmode="numeric" min="0" value="${i.pr || ""}" placeholder="$">
+    <div class="acts"><button class="btn ghost" data-del style="flex:0 0 52px">🗑️</button><button class="btn" data-ok>💾 Guardar</button></div>`, sh => {
+      sh.querySelector("[data-ok]").onclick = () => { i.q = Math.max(0, num(sh.querySelector("#iQ").value)) || 1; i.un = sh.querySelector("#iU").value; i.pr = Math.max(0, num(sh.querySelector("#iP").value)) || ""; tocar(i); guardar(); closeSheet(); render(); };
+      sh.querySelector("[data-del]").onclick = () => { i.x = 1; tocar(i); guardar(); closeSheet(); render(); };
+    });
+}
+function compartirLista() {
+  const items = L().filter(i => !i.ok);
+  if (!items.length) { toast("No hay nada pendiente en la lista"); return; }
+  const txt = `🛒 *Lista del mercado · ${S.meta.nombre || "Mi casa"}*\n\n${items.map(i => `▫️ ${i.n} — ${qtxt(i.q || 1)} ${i.un || "und"}`).join("\n")}\n\n_Hecha con DL DESPENSA: ${location.origin + location.pathname}_`;
+  if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+  else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+}
+function terminarCompra() {
+  const car = L().filter(i => i.ok); if (!car.length) return;
+  const tot = car.reduce((s, i) => s + num(i.pr) * (num(i.q) || 1), 0);
+  openSheet(`<h3>✅ Terminar compra</h3><p class="hint">Los <b>${car.length}</b> productos del carrito pasan a tu despensa. A lo que se vence pronto (leche, carne, frutas…) le ponemos una fecha aproximada que puedes cambiar.</p>
+    <label class="fl" for="tT">¿Cuánto pagaste en total?</label><input class="in" id="tT" type="number" inputmode="numeric" min="0" value="${tot || ""}" placeholder="$">
+    <label class="fl" for="tS">¿Dónde compraste? (opcional)</label><input class="in" id="tS" list="tiendasDL" maxlength="30" placeholder="Ej: D1, Ara, Éxito, la tienda, la plaza">
+    <datalist id="tiendasDL">${["D1", "Ara", "Éxito", "Olímpica", "Carulla", "Jumbo", "Makro", "Euro", "La tienda del barrio", "La plaza"].map(t => `<option value="${t}">`).join("")}</datalist>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>✅ Guardar compra</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = () => {
+        const nuevos = car.filter(i => !(i.pid && P().find(p => p.id === i.pid)) && !P().find(p => norm(p.n) === norm(i.n))).length;
+        if (nuevos && !esPro() && P().length + nuevos > CFG.GRATIS.productos) { closeSheet(); puedeAgregar(nuevos); return; }
+        car.forEach(i => {
+          let p = (i.pid && P().find(x => x.id === i.pid)) || P().find(x => norm(x.n) === norm(i.n));
+          const c = delCat(i.n);
+          if (!p) { p = { id: uid(), n: i.n, e: i.e || (c ? c[1] : "📦"), l: c ? c[2] : "otros", q: 0, un: i.un || "und", min: 0, ideal: 0, ven: "", vest: false, pr: "" }; S.productos.push(p); }
+          p.q = num(p.q) + (num(i.q) || 1);
+          if (i.pr) p.pr = i.pr;
+          if (c && c[4] && (!p.ven || p.vest || diasPara(p.ven) < 0)) { p.ven = masDias(c[4]); p.vest = true; }
+          tocar(p); i.x = 1; tocar(i);
+        });
+        S.compras.push(tocar({ id: uid(), f: Date.now(), tot: num(sh.querySelector("#tT").value), tienda: sh.querySelector("#tS").value.trim(), items: car.map(i => ({ n: i.n, q: num(i.q) || 1, un: i.un, pr: i.pr || 0 })) }));
+        guardar(); closeSheet(); go("despensa"); toast("🎉 ¡Compra guardada y despensa actualizada!");
+      };
+    });
+}
+function verCompra(id) {
+  const c = S.compras.find(x => x.id === id); if (!c) return;
+  openSheet(`<h3>🧾 Compra del ${new Date(c.f).toLocaleDateString("es-CO", { day: "numeric", month: "long" })}</h3>
+    <p class="hint">${c.tienda ? esc(c.tienda) + " · " : ""}Total <b>${plata(c.tot)}</b></p>
+    <div class="card" style="box-shadow:none">${(c.items || []).map(i => `<div class="li"><div class="tx"><b>${esc(i.n)}</b><small>${qtxt(i.q)} ${esc(i.un || "")}${i.pr ? ` · ${plata(i.pr)} c/u` : ""}</small></div></div>`).join("")}</div>
+    <div class="acts"><button class="btn ghost" data-del style="flex:0 0 52px">🗑️</button><button class="btn" data-rep>🔁 Repetir esta compra</button></div>`, sh => {
+      sh.querySelector("[data-rep]").onclick = () => { (c.items || []).forEach(i => { if (!L().some(x => !x.ok && norm(x.n) === norm(i.n))) { const p = P().find(x => norm(x.n) === norm(i.n)), k = delCat(i.n); S.lista.push(tocar({ id: uid(), n: i.n, e: p ? p.e : (k ? k[1] : "🛒"), q: i.q, un: i.un, pr: i.pr || "", ok: false, pid: p ? p.id : "" })); } }); guardar(); closeSheet(); go("mercado"); toast("🔁 Lista lista para repetir"); };
+      sh.querySelector("[data-del]").onclick = async () => { closeSheet(); if (await confirmar("🗑️ Borrar compra", "Se quita del historial y del gasto del mes.", "Borrar", "red")) { c.x = 1; tocar(c); guardar(); render(); } };
+    });
+}
+
+// ================= AVISOS DE VENCIMIENTO =================
+async function activarAvisos() {
+  if (typeof Notification === "undefined") { avisar("🔔 Avisos", "Tu celular no permite avisos desde el navegador. Instala la app y revisa la pestaña <b>Vence</b> cada día."); return; }
+  const r = await Notification.requestPermission();
+  if (r === "granted") { S.ajustes.avisoDia = ""; guardar(false); revisarAvisos(); toast("🔔 Avisos activados"); }
+  else toast("No se activaron los avisos");
+  render();
+}
+function revisarAvisos() {
+  if (!S.setup || S.ajustes.avisoDia === hoy()) return;
+  const pr = pronto(); if (!pr.length) return;
+  S.ajustes.avisoDia = hoy(); guardar(false);
+  const txt = pr.slice(0, 4).map(p => p.n).join(", ") + (pr.length > 4 ? ` y ${pr.length - 4} más` : "");
+  if (typeof Notification !== "undefined" && Notification.permission === "granted" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.ready.then(reg => reg.showNotification("⏰ Úsalo primero", { body: txt + (pr.length > 1 ? " están por vencerse." : " está por vencerse."), icon: "icon-192.png", badge: "icon-192.png", tag: "dldes-vence" })).catch(() => {});
+  } else setTimeout(() => toast(`⏰ Por vencer: ${txt}`), 1500);
+}
+
+// ================= HOGAR COMPARTIDO (PRO) =================
+const urlApp = () => location.origin + location.pathname;
+function hogarHTML() {
+  if (S.hogar) return `<div class="okbox">✅ Esta despensa se comparte en vivo. Todo lo que cambie cualquiera de la familia se ve en los demás celulares.</div>
+    <p class="hint" style="margin:6px 0 2px">Código del hogar:</p><div class="code">${esc(S.hogar.id)}</div>
+    <div class="grid2"><button class="btn wa" id="hInv">📤 Invitar</button><button class="btn ghost" id="hSync">🔄 Actualizar</button></div>
+    <p class="hint" style="font-size:12px;margin:8px 0 0">Última sincronización: <span id="hUlt">${S.hogar.ult ? new Date(S.hogar.ult).toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" }) : "—"}</span></p>
+    <button class="btn ghost wide sm" id="hSalir" style="margin-top:8px">🚪 Salir del hogar compartido</button>`;
+  if (S.pro) return `<p class="hint">Comparte esta despensa y la lista del mercado con tu familia: el que va al súper va tachando y todos lo ven en su celular. Ellos <b>no tienen que pagar</b>.</p>
+    <button class="btn wide" id="hCrear">👨‍👩‍👧 Crear hogar compartido</button>
+    <button class="btn ghost wide" id="hUnir" style="margin-top:8px">🔑 Tengo un código de hogar</button>`;
+  return `<p class="hint">Con <b>PRO</b> compartes la despensa y la lista del mercado en vivo con toda tu familia: el que va al súper va tachando y todos lo ven. Solo paga uno: los demás se unen gratis con el código del hogar.</p>
+    <div class="grid2"><button class="btn gold" id="hPro">👑 Ver planes</button><button class="btn ghost" id="hUnir">🔑 Tengo un código</button></div>`;
+}
+function montarHogar() {
+  const q = s => $("#view").querySelector(s);
+  if (q("#hPro")) q("#hPro").onclick = abrirPlanes;
+  if (q("#hUnir")) q("#hUnir").onclick = () => unirseHogar();
+  if (q("#hCrear")) q("#hCrear").onclick = crearHogar;
+  if (q("#hInv")) q("#hInv").onclick = invitar;
+  if (q("#hSync")) q("#hSync").onclick = async () => { await bajar(true); toast("🔄 Actualizado"); };
+  if (q("#hSalir")) q("#hSalir").onclick = async () => {
+    if (!(await confirmar("🚪 Salir del hogar", "Este celular deja de sincronizarse con tu familia. Te quedas con una copia de la despensa como está ahora.", "Salir", "red"))) return;
+    S.hogar = null; guardar(false); render(); toast("Saliste del hogar compartido");
+  };
+}
+function datosCompartidos() {
+  const corte = Date.now() - 30 * 864e5;
+  const limpiar = a => a.filter(x => !x.x || x.t > corte);
+  S.productos = limpiar(S.productos); S.lista = limpiar(S.lista); S.compras = limpiar(S.compras); S.perdidas = limpiar(S.perdidas);
+  return { meta: S.meta, productos: S.productos, lista: S.lista, compras: S.compras, perdidas: S.perdidas };
+}
+function unir(a, b) {
+  const m = new Map();
+  (a || []).forEach(x => x && x.id && m.set(x.id, x));
+  (b || []).forEach(x => { if (!x || !x.id) return; const y = m.get(x.id); if (!y || (x.t || 0) > (y.t || 0)) m.set(x.id, x); });
+  return [...m.values()];
+}
+function mezclar(d) {
+  if (!d) return;
+  S.productos = unir(S.productos, d.productos); S.lista = unir(S.lista, d.lista);
+  S.compras = unir(S.compras, d.compras); S.perdidas = unir(S.perdidas, d.perdidas);
+  if (d.meta && (d.meta.t || 0) > (S.meta.t || 0)) S.meta = d.meta;
+}
+async function rpc(fn, args) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(args) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+let subiendo = false;
+async function subir(intento) {
+  if (!S.hogar || subiendo || !navigator.onLine) return;
+  subiendo = true;
+  try {
+    const r = await rpc("despensa_hogar_guardar", { p_hogar: S.hogar.id, p_dispositivo: S.device, p_data: datosCompartidos(), p_version: S.hogar.version });
+    if (r.ok) { S.hogar.version = r.version; S.hogar.sucio = false; S.hogar.ult = Date.now(); guardar(false); }
+    else if (r.conflicto) { mezclar(r.data); S.hogar.version = r.version; guardar(false); subiendo = false; if ((intento || 0) < 3) return subir((intento || 0) + 1); }
+    else if (r.msg) hogarCaido(r.msg);
+  } catch (e) {} finally { subiendo = false; }
+  const u = $("#hUlt"); if (u && S.hogar && S.hogar.ult) u.textContent = new Date(S.hogar.ult).toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+}
+async function bajar(forzar) {
+  if (!S.hogar || subiendo || !navigator.onLine || (document.hidden && !forzar)) return;
+  try {
+    const r = await rpc("despensa_hogar_leer", { p_hogar: S.hogar.id, p_dispositivo: S.device, p_version: forzar ? 0 : S.hogar.version });
+    if (!r.ok) { if (/no está activo|No encontramos/.test(r.msg || "")) hogarCaido(r.msg); return; }
+    S.hogar.ult = Date.now();
+    if (!r.igual) {
+      mezclar(r.data); S.hogar.version = r.version; guardar(false);
+      if (!$("#scrim").classList.contains("on") && !TOUR && document.activeElement && !/INPUT|SELECT/.test(document.activeElement.tagName)) render();
+    }
+    if (S.hogar.sucio) subir();
+  } catch (e) {}
+}
+function hogarCaido(msg) { S.hogar = null; guardar(false); render(); avisar("👨‍👩‍👧 Hogar compartido", esc(msg) + " Tu despensa sigue guardada en este celular."); }
+setInterval(() => bajar(false), 7000);
+addEventListener("online", () => { if (S && S.hogar) { bajar(true); } });
+async function crearHogar() {
+  if (!S.pro) { abrirPlanes(); return; }
+  if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+  const b = $("#hCrear"); if (b) { b.disabled = true; b.textContent = "Creando…"; }
+  try {
+    const r = await rpc("despensa_hogar_crear", { p_codigo: S.pro.codigo, p_dispositivo: S.device, p_data: datosCompartidos() });
+    if (!r.ok) { avisar("⚠️ No se pudo", esc(r.msg)); render(); return; }
+    S.hogar = { id: r.hogar, version: r.version, ult: Date.now() };
+    if (r.existia) { mezclar(r.data); S.hogar.sucio = true; }
+    guardar(false); if (r.existia) subir(); render(); invitar();
+  } catch (e) { avisar("⚠️ Sin conexión", "No pudimos crear el hogar. Revisa tu internet e intenta de nuevo."); render(); }
+}
+function invitar() {
+  if (!S.hogar) return;
+  const link = urlApp() + "?hogar=" + encodeURIComponent(S.hogar.id);
+  const txt = `🏠 Únete a la despensa de *${S.meta.nombre || "nuestra casa"}* en DL DESPENSA para ver lo que hay en casa y la lista del mercado en vivo 🛒\n\n👉 Abre este enlace: ${link}\n\nO escribe el código del hogar: *${S.hogar.id}*`;
+  openSheet(`<h3>📤 Invita a tu familia</h3><p class="hint">Envíales este código. Ellos abren DL DESPENSA, tocan <b>Unirme a la despensa de mi familia</b> y lo escriben. ¡No tienen que pagar!</p>
+    <div class="code">${esc(S.hogar.id)}</div>
+    <a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Enviar por WhatsApp</a>
+    <button class="btn ghost wide" style="margin-top:8px" data-cp>📋 Copiar código</button>
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Listo</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-cp]").onclick = async () => { try { await navigator.clipboard.writeText(S.hogar.id); toast("📋 Código copiado"); } catch (e) { toast(S.hogar.id); } };
+    });
+}
+function unirseHogar(pre) {
+  openSheet(`<h3>👨‍👩‍👧 Unirme a mi familia</h3><p class="hint">Escribe el <b>código del hogar</b> que te enviaron (lo ve quien tiene DL DESPENSA PRO en <b>Más → Despensa en familia</b>).</p>
+    <input class="in" id="ugC" value="${esc(pre || "")}" placeholder="XXXX-XXXX-XXXX" maxlength="16" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:2px;text-align:center;font-weight:900;font-size:18px">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Unirme</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = async () => {
+        let c = sh.querySelector("#ugC").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (c.length !== 12) { toast("El código tiene 12 letras y números"); return; }
+        c = c.slice(0, 4) + "-" + c.slice(4, 8) + "-" + c.slice(8);
+        if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+        const b = sh.querySelector("[data-ok]"); b.disabled = true; b.textContent = "…";
+        try {
+          const r = await rpc("despensa_hogar_leer", { p_hogar: c, p_dispositivo: S.device, p_version: 0 });
+          if (!r.ok) { toast(r.msg || "Código no válido"); b.disabled = false; b.textContent = "Unirme"; return; }
+          const teniaDatos = P().length || L().length;
+          mezclar(r.data); if (r.data && r.data.meta) S.meta = r.data.meta;
+          S.hogar = { id: c, version: r.version, ult: Date.now(), sucio: !!teniaDatos };
+          const primera = !S.setup; S.setup = true;
+          guardar(false); if (teniaDatos) subir();
+          closeSheet(); tab = "inicio"; render(); visita("cuenta");
+          toast(`🎉 ¡Te uniste a ${S.meta.nombre || "tu familia"}!`);
+          if (primera && !tourVisto("app")) setTimeout(() => startTour("app"), 600);
+        } catch (e) { toast("⚠️ Sin conexión, intenta de nuevo"); b.disabled = false; b.textContent = "Unirme"; }
+      };
+    });
+}
+
+// ================= AJUSTES =================
+function cambiarNombre() {
+  openSheet(`<h3>🏠 Nombre del hogar</h3><input class="in" id="nN" maxlength="40" value="${esc(S.meta.nombre)}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelector("[data-ok]").onclick = () => { S.meta = tocar({ nombre: sh.querySelector("#nN").value.trim() || "Mi casa" }); guardar(); closeSheet(); render(); };
+  });
+}
+function exportar() {
+  const data = Object.assign({}, datosCompartidos(), { _app: APP, _fecha: new Date().toISOString() });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  a.download = `dl-despensa-copia-${hoy()}.json`; document.body.appendChild(a); a.click(); a.remove();
+  toast("💾 Copia descargada");
+}
+function importar() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "application/json,.json";
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (d._app !== APP || !Array.isArray(d.productos)) throw 0;
+      if (!(await confirmar("📂 Restaurar copia", `Se unirán los datos de la copia del <b>${esc(new Date(d._fecha).toLocaleDateString("es-CO"))}</b> con los de este celular.`, "Restaurar"))) return;
+      mezclar(d); if (d.meta && d.meta.nombre && !S.meta.nombre) S.meta = d.meta; guardar(); render(); toast("✅ Copia restaurada");
+    } catch (e) { avisar("⚠️ Archivo no válido", "Ese archivo no es una copia de DL DESPENSA."); }
+  };
+  i.click();
+}
+async function borrarTodo() {
+  if (!(await confirmar("🗑️ Borrar todo", "Se borran todos los productos, la lista y el historial <b>de este celular</b>. Tu plan PRO se mantiene." + (S.hogar ? " También sales del hogar compartido (los demás conservan sus datos)." : ""), "Borrar todo", "red"))) return;
+  const pro = S.pro, device = S.device, tema = S.ajustes.tema;
+  S = nuevoEstado(); S.pro = pro; S.device = device; S.ajustes.tema = tema; guardar(false); tab = "inicio"; render(); toast("Datos borrados");
+}
+
+// ================= TEMA CLARO / OSCURO =================
+function aplicarTema() {
+  const oscuro = S.ajustes.tema ? S.ajustes.tema === "oscuro" : (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark", oscuro);
+  $("#temaBtn").textContent = oscuro ? "☀️" : "🌙";
+}
+$("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contains("dark") ? "claro" : "oscuro"; guardar(false); aplicarTema(); };
+
+// ================= PLANES Y CÓDIGOS PRO =================
+function pedirPro(msg) {
+  openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
+    sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
+}
+function abrirPlanes() {
+  const pro = !!S.pro;
+  openSheet(`<h3>👑 Planes de DL DESPENSA</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>🥫 Hasta ${CFG.GRATIS.productos} productos</li><li>⏰ Avisos de vencimiento</li><li>🛒 Lista del mercado</li><li>🧾 Últimas ${CFG.GRATIS.compras} compras</li><li>📱 Solo en este celular</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ Productos ilimitados</li><li>👨‍👩‍👧 Despensa en familia en vivo</li><li>🆓 La familia se une gratis</li><li>💰 Historial y gasto por mes</li><li>📲 Hasta 5 celulares</li></ul></div>
+    </div>
+    ${pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : S.hogar ? `<div class="okbox">✅ Tienes PRO gracias a tu hogar compartido.</div>` : ""}
+    ${pro ? "" : `
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
+    <label class="fl" for="codIn">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="row"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:var(--teal)">política de reembolsos</a>.</p>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      const sel = sh.querySelector("#paisPago");
+      if (sel) { sel.onchange = () => { try { localStorage.setItem("dldes_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
+      const b = sh.querySelector("#codBtn");
+      if (b) b.onclick = async () => { b.disabled = true; b.textContent = "…"; const ok = await canjearCodigo(sh.querySelector("#codIn").value); if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; } };
+    });
+}
+function pintarPago(pais) {
+  const box = $("#pagoBox"); if (!box) return;
+  if (pais === "Colombia") {
+    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+  } else {
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar te enviamos tu <b>código de activación</b> por WhatsApp o correo. Escríbelo aquí abajo y listo.</p>`;
+    $("#payDodo").onclick = () => {
+      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_DESPENSA&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
+      else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+    };
+  }
+}
+async function canjearCodigo(codigo) {
+  codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
+  if (/^[A-Z0-9]{11}$/.test(codigo)) codigo = codigo.slice(0, 5) + "-" + codigo.slice(5);
+  if (!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo)) { await avisar("⚠️ Código no válido", "El código tiene este formato: <b>XXXXX-XXXXXX</b>. Revísalo e intenta de nuevo."); return false; }
+  if (!navigator.onLine) { await avisar("📶 Sin internet", "Para activar PRO necesitas conexión a internet una sola vez."); return false; }
+  try {
+    const r = await rpc("despensa_canjear", { p_codigo: codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardar(false); closeSheet(); render(); vibrar([30, 40, 30]);
+      openSheet(`<div style="text-align:center;font-size:56px">👑</div><h3 style="text-align:center">¡Ya tienes DL DESPENSA PRO!</h3><p class="hint" style="text-align:center">Productos ilimitados y ahora puedes compartir tu despensa en vivo con tu familia.</p>
+        <button class="btn wide" data-h>👨‍👩‍👧 Crear hogar compartido</button><button class="btn ghost wide" style="margin-top:8px" data-x>Después</button>`, sh => {
+          sh.querySelector("[data-x]").onclick = closeSheet;
+          sh.querySelector("[data-h]").onclick = () => { closeSheet(); tab = "mas"; render(); crearHogar(); };
+        });
+      return true;
+    }
+    await avisar("❌ No se pudo activar", esc((r && r.msg) || "Código no válido."));
+  } catch (e) { await avisar("⚠️ Sin conexión", "No pudimos validar el código. Revisa tu internet e intenta de nuevo."); }
+  return false;
+}
+async function revisarPro() {
+  if (!S.pro || !navigator.onLine) return;
+  if (Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+  try {
+    const ok = await rpc("despensa_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (ok === true) { S.pro.check = Date.now(); guardar(false); }
+    else if (ok === false) { S.pro = null; guardar(false); render(); toast("Tu código PRO ya no está activo en este celular"); }
+  } catch (e) {}
+}
+function revisarRegresoPago() {
+  let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
+  if (!ok) return;
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  setTimeout(() => openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+    <p class="hint" style="text-align:center">Te enviaremos tu <b>código de activación</b> de DL DESPENSA PRO. Si quieres recibirlo más rápido, escríbenos por WhatsApp.</p>
+    <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}). ¿Me envían mi código de activación?`)}">💬 Pedir mi código por WhatsApp</a>
+    <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; }), 1200);
+}
+$("#plansBtn").onclick = abrirPlanes;
+$("#fPlans").onclick = abrirPlanes;
+
+// ================= PANEL DL COMPANY (oculto: toca 5 veces el logo de DL COMPANY) =================
+let logoTaps = 0, logoT = 0, adminClave = "";
+$("#dlfLogo").addEventListener("click", () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; panelDL(); } });
+// Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
+function msgCodigo(c) {
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL DESPENSA* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app, toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+function visita(ev, porDia) {
+  try {
+    if (localStorage.getItem("dl_notrack") === "1") return;
+    const d = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), k = "dldv_" + ev + (porDia ? "_" + d : ""), St = porDia ? localStorage : sessionStorage;
+    if (St.getItem(k)) return; St.setItem(k, "1");
+    rpc("anotar_visita", { p_app: "despensa", p_evento: ev }).catch(() => {});
+  } catch (e) {}
+}
+async function visitasHTML(clave) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ p_app: "despensa", p_dias: 14, p_clave: clave }) });
+  if (!r.ok) return `<div class="pend">Clave de administrador incorrecta o sin conexión.</div>`;
+  const data = await r.json(), by = {}, K = ["visitas", "anuncio", "cuenta", "activos"], tot = { visitas: 0, anuncio: 0, cuenta: 0, activos: 0 };
+  (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
+  const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  const tile = (n, t) => `<div class="kpi" style="text-align:center;padding:8px 4px;cursor:default"><div class="n" style="font-size:19px">${n}</div><div class="t" style="font-size:11px">${t}</div></div>`;
+  return `<p class="hint">📈 Últimos 14 días. Tus visitas como administrador no se cuentan.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "Anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
+    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="opacity:.7;font-size:10.5px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
+}
+function panelDL() {
+  openSheet(`<h3>🛠️ Panel DL COMPANY</h3><p class="hint">Genera y administra los códigos PRO de DL DESPENSA.</p>
+    <label class="fl" for="ak">Clave de administrador</label><input class="in" id="ak" type="password" autocomplete="off" value="${esc(adminClave)}">
+    <div class="row" style="margin-top:8px"><input class="in" id="an" type="number" min="1" max="50" value="1" style="max-width:90px;flex:none"><input class="in" id="anota" maxlength="80" placeholder="Nota: cliente / teléfono"></div>
+    <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
+    <button class="btn ghost wide" id="aVis" style="margin-top:8px">📈 Ver visitas y registros</button>
+    <div id="aOut" style="margin-top:12px"></div>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      const out = sh.querySelector("#aOut"), clave = () => (adminClave = sh.querySelector("#ak").value.trim());
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("#aGen").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Generando…</p>";
+        try {
+          const r = await rpc("despensa_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim() });
+          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
+          out.innerHTML = `<div class="card" style="box-shadow:none"><h3>✅ Códigos nuevos</h3>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(msgCodigo(c))}">Enviar</a></div>`).join("")}</div>`;
+          try { await navigator.clipboard.writeText(r.codigos.join("\n")); toast("📋 Código(s) copiado(s)"); } catch (e) {}
+        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+      sh.querySelector("#aVis").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Cargando…</p>";
+        try { out.innerHTML = await visitasHTML(clave()); try { localStorage.setItem("dl_notrack", "1"); } catch (e) {} }
+        catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+      sh.querySelector("#aList").onclick = async () => {
+        out.innerHTML = "<p class='hint'>Cargando…</p>";
+        try {
+          const r = await rpc("despensa_codigos_lista", { p_clave: clave() });
+          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
+          out.innerHTML = r.codigos.length ? `<div class="card" style="box-shadow:none">${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px;font-size:14px">${esc(c.codigo)}</b><small>${esc(c.nota || "sin nota")} · ${c.usos}/${c.max_dispositivos} celulares · ${c.activo ? "🟢 activo" : "⛔ anulado"}</small></div><div class="qty"><button title="Liberar celulares" data-lib="${esc(c.codigo)}">♻️</button><button title="${c.activo ? "Anular" : "Reactivar"}" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}">${c.activo ? "⛔" : "✔"}</button></div></div>`).join("")}</div>` : "<p class='hint'>Aún no hay códigos.</p>";
+          out.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { const r2 = await rpc("despensa_liberar", { p_clave: adminClave, p_codigo: b.dataset.lib }); toast(r2.ok ? "♻️ Celulares liberados" : "No se pudo"); sh.querySelector("#aList").click(); });
+          out.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => { const [c, a] = b.dataset.act.split("|"); const r2 = await rpc("despensa_desactivar", { p_clave: adminClave, p_codigo: c, p_activo: a === "1" }); toast(r2.ok ? "Listo" : "No se pudo"); sh.querySelector("#aList").click(); });
+        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
+      };
+    });
+}
+
+// ================= GUÍA (se activa sola la primera vez) =================
+const GUIAS = {
+  inicio: () => [
+    { big: "🥫", t: "¡Bienvenido a DL DESPENSA!", p: "Te muestro en un minuto cómo funciona. Empezamos creando tu despensa: no necesitas cuenta ni correo." },
+    { el: "#wNombre", t: "🏠 Ponle nombre a tu hogar", p: "Por ejemplo <b>Casa de los Benjumea</b>. Así lo verá tu familia si comparten la despensa." },
+    { el: "#wEmpezar", t: "🥫 Crea tu despensa", p: "Toca aquí para empezar. Después marcas en segundos lo que tienes en casa." },
+    { el: "#wUnirme", t: "👨‍👩‍👧 ¿Tu familia ya la usa?", p: "Si alguien de tu casa ya tiene DL DESPENSA PRO, toca aquí y escribe el <b>código del hogar</b>. Verán la misma despensa y la misma lista en vivo." },
+    { el: "#guiaBtn", t: "🧭 La guía siempre a la mano", p: "Cuando quieras volver a ver esta guía, toca <b>🧭 Guía</b> aquí arriba.", fin: "¡Empezar!" }
+  ],
+  app: () => [
+    { big: "🎉", t: "¡Tu despensa está lista!", p: "Ahora te muestro los botones principales." },
+    { el: "#kpis", before: () => go("inicio"), t: "📊 Tu resumen", p: "Aquí ves de un vistazo <b>lo que se va a vencer</b>, lo que <b>se acabó</b>, lo que tienes en la <b>lista del mercado</b> y cuánto llevas gastado este mes." },
+    { el: "#quick", t: "⚡ Accesos rápidos", p: "<b>Agregar producto</b>, <b>Armar lista</b> (pone sola en el mercado todo lo que se acabó) e <b>Inventario rápido</b> para marcar lo que tienes." },
+    { el: "#tabDespensa", before: () => go("despensa"), t: "🥫 Despensa", p: "Todo lo que hay en tu casa, por lugar: nevera, congelador, alacena, frutas y aseo. Usa <b>−</b> y <b>+</b> cuando gastes o compres algo." },
+    { el: "#fab", t: "➕ Agregar", p: "Agrega productos con su cantidad, dónde los guardas, cuándo se vencen y desde cuántos te avisamos que queda poco." },
+    { el: "#btnAuto", before: () => go("mercado"), t: "🛒 Lista del mercado", p: "Con este botón se agrega solo lo que se acabó. En el súper vas marcando lo que echas al carrito y ves el total." },
+    { el: "#tabMercado", t: "✅ Terminar compra", p: "Al terminar, todo lo del carrito pasa solo a tu despensa, se guarda lo que pagaste y se calculan las fechas de vencimiento." },
+    { el: "#tabVence", before: () => go("vence"), t: "⏰ Vence", p: "Lo que se va a vencer, ordenado por fecha. Toca <b>✅</b> cuando lo uses o <b>🗑️</b> si se dañó, así ves cuánta plata se pierde." },
+    { el: "#cHogar", before: () => go("mas"), t: "👨‍👩‍👧 Despensa en familia", p: "Con PRO compartes la despensa y la lista en vivo con tu familia. Solo paga uno: los demás se unen <b>gratis</b> con el código del hogar." },
+    { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> guardas hasta ${CFG.GRATIS.productos} productos. Con <b>PRO</b> todo es ilimitado y compartido por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
+  ]
+};
+let TOUR = null;
+const tourVisto = k => { try { return localStorage.getItem("dldes_tour_" + k) === "1"; } catch (e) { return false; } };
+function startTour(kind) {
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  TOUR = { kind, steps: GUIAS[kind](), i: 0 };
+  $("#tour").classList.add("on"); showStep();
+}
+function endTour() {
+  if (!TOUR) return;
+  try { localStorage.setItem("dldes_tour_" + TOUR.kind, "1"); } catch (e) {}
+  TOUR = null; $("#tour").classList.remove("on");
+}
+function showStep() {
+  const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
+  if (s.before) s.before();
+  const spot = $("#tour .tspot"), tip = $("#tour .ttip");
+  tip.innerHTML = `<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+    <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>`;
+  const pintar = () => {
+    const el = s.el && document.querySelector(s.el);
+    if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === "fixed")) {
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      spot.classList.remove("none");
+      const abajo = r.bottom + 14, alto = tip.offsetHeight || 200;
+      tip.style.top = (abajo + alto < innerHeight - 10 ? abajo : Math.max(10, r.top - alto - 14)) + "px";
+    } else { spot.classList.add("none"); spot.removeAttribute("style"); tip.style.top = Math.max(20, (innerHeight - (tip.offsetHeight || 220)) / 2) + "px"; }
+  };
+  const el = s.el && document.querySelector(s.el);
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center" }); }
+  pintar(); setTimeout(pintar, 350);
+  tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct, k = TOUR.kind; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
+  const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
+  const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+}
+addEventListener("resize", () => { if (TOUR) showStep(); });
+$("#guiaBtn").onclick = () => { if (!TOUR) startTour(S.setup ? "app" : "inicio"); };
+
+// ================= INSTALAR APP =================
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("#fInstall").classList.remove("hidden"); const a = $("#aInstall"); if (a) { a.classList.remove("hidden"); a.onclick = instalar; } });
+async function instalar() { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; $("#fInstall").classList.add("hidden"); const a = $("#aInstall"); if (a) a.classList.add("hidden"); }
+$("#fInstall").onclick = instalar;
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// ================= INICIO =================
+cargar();
+$("#year").textContent = new Date().getFullYear();
+render();
+addEventListener("visibilitychange", () => { if (!document.hidden && S.setup) { if (S.hogar) bajar(true); if (!$("#scrim").classList.contains("on") && !TOUR) render(); revisarAvisos(); } });
+(() => {
+  let h = null; try { h = new URLSearchParams(location.search).get("hogar"); } catch (e) {}
+  if (h) { try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!S.hogar || S.hogar.id !== h.toUpperCase()) { setTimeout(() => unirseHogar(h.toUpperCase()), 500); return; } }
+  setTimeout(() => {
+    if (TOUR || $("#scrim").classList.contains("on")) return;
+    if (!S.setup && !tourVisto("inicio")) startTour("inicio");
+    else if (S.setup && !tourVisto("app")) startTour("app");
+  }, 900);
+})();
+if (S.hogar) bajar(true);
+setTimeout(revisarPro, 2500);
+setTimeout(revisarAvisos, 2000);
+revisarRegresoPago();
+visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+</script>
+</body>
+</html>
