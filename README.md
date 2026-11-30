@@ -14,11 +14,19 @@ App de **DL COMPANY -TECHNOLOGY-** para saber qué hay en casa, usar primero lo 
 
 ## Nube (Supabase, proyecto de DL COMANDA PRO)
 Tablas `despensa_codigos`, `despensa_fallos` y `despensa_hogares` (RLS activo, solo se accede por funciones):
-- Códigos PRO: `despensa_canjear`, `despensa_verificar`, `despensa_generar`, `despensa_codigos_lista`, `despensa_desactivar`, `despensa_liberar` (misma clave de administrador que DL KIDS).
+- Códigos PRO: `despensa_canjear`, `despensa_verificar`, `despensa_generar`, `despensa_codigos_lista`, `despensa_desactivar`, `despensa_liberar` (admiten la sesión del súper administrador o la clave de DL KIDS).
 - Hogar compartido: `despensa_hogar_crear`, `despensa_hogar_leer`, `despensa_hogar_guardar` (versión + unión por registro, así no se pierden cambios hechos a la vez).
+- Panel: `despensa_admin_resumen`, `despensa_nota`, `despensa_hogares_lista`, `despensa_hogar_borrar`, `despensa_admin_pro` (plan ilimitado del dueño).
 - Visitas: `anotar_visita` / `visitas_resumen` con `p_app = 'despensa'`.
 
-**Panel DL COMPANY:** toca 5 veces el logo de DL COMPANY en el pie de página y escribe la clave de administrador para generar, enviar, anular o liberar códigos y ver visitas.
+## Panel de administrador
+Se abre con `?admin` al final del enlace, tocando 5 veces el logo de DL COMPANY en el pie de página o desde **Más → 🛠️ Panel de administrador** (aparece en el celular donde ya ingresaste).
+- Ingreso con **correo y contraseña** de la cuenta súper administradora de Supabase (d.l.company.2026@gmail.com, la misma de DL COMANDA PRO).
+- **Resumen:** ventas (códigos activados × precio), códigos generados, sin activar, anulados, celulares con PRO, hogares en familia y activaciones por mes.
+- **Códigos:** generar con nota (cliente y celular); si la nota trae el celular, **Enviar** abre el chat de ese cliente con el mensaje de entrega. Buscar, filtrar, editar nota, liberar celulares, anular o reactivar.
+- **Hogares:** familias que comparten despensa (productos, compras, última actividad) y borrar la copia en la nube si un cliente lo pide.
+- **Visitas:** visitas, anuncios, registros y usuarios activos de los últimos 30 días.
+- Al ingresar, ese celular queda con el **plan ilimitado del dueño** (código `plan = 'admin'`, no cuenta como venta y no se puede canjear escribiéndolo).
 
 ## Pago internacional
 Cuando exista el producto "DL DESPENSA PRO" en Dodo Payments, pega el enlace en `CFG.DODO_LINK` (index.html). Mientras esté vacío, el botón abre WhatsApp.

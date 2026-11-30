@@ -155,6 +155,15 @@ body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#0f766e)}
+/* Panel de administrador */
+.adm{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.admhead{background:linear-gradient(135deg,#0b0d11,#1f2937);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 4px}
+.admin2{max-width:620px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.admin2 b{flex:1;font-size:16px;font-weight:900}
+.admhead .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+.admhead .chip.on{background:#fbbf24;border-color:#fbbf24;color:#1f2937}
+.admbody{flex:1;overflow:auto;width:100%;max-width:620px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
 /* Guía */
 .tour{position:fixed;inset:0;z-index:100;display:none}
 .tour.on{display:block}
@@ -232,7 +241,7 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL DESPENSA v1.0 · El inventario de tu casa © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL DESPENSA v1.1 · El inventario de tu casa © <span id="year">2026</span></p>
 </footer>
 
 <nav class="tabs" id="tabs"><div class="in2">
@@ -247,6 +256,11 @@ footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:upperc
 <datalist id="catDL"></datalist>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
+<section class="adm" id="adm" aria-label="Panel de administrador">
+  <div class="admhead"><div class="admin2"><button class="hpill" id="admClose" type="button" aria-label="Cerrar panel">✕</button><b>🛠️ Panel DL COMPANY</b><button class="hpill hidden" id="admSalir" type="button">Salir</button></div>
+  <div class="chips" id="admTabs" style="max-width:620px;margin:8px auto 0;padding:0 14px 6px"><button class="chip" data-av="resumen">📊 Resumen</button><button class="chip" data-av="codigos">🎟️ Códigos</button><button class="chip" data-av="hogares">👨‍👩‍👧 Hogares</button><button class="chip" data-av="visitas">📈 Visitas</button></div></div>
+  <div class="admbody" id="admBody"></div>
+</section>
 <div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
 
 <script>
@@ -412,8 +426,9 @@ function render() {
   $("#bMer").textContent = nm; $("#bMer").classList.toggle("hidden", !nm);
   $("#bVen").textContent = nv; $("#bVen").classList.toggle("hidden", !nv);
   const pro = esPro();
-  $("#planBarT").textContent = pro ? (S.hogar && !S.pro ? "👑 PRO del hogar" : "👑 Plan PRO") : "Plan Gratis";
-  $("#planBarS").textContent = pro ? "Todo ilimitado y despensa en familia" : `${P().length} de ${CFG.GRATIS.productos} productos · sin despensa en familia`;
+  const dueno = !!(S.pro && S.pro.dueno);
+  $("#planBarT").textContent = dueno ? "👑 Plan ilimitado · DL COMPANY" : pro ? (S.hogar && !S.pro ? "👑 PRO del hogar" : "👑 Plan PRO") : "Plan Gratis";
+  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : pro ? "Todo ilimitado y despensa en familia" : `${P().length} de ${CFG.GRATIS.productos} productos · sin despensa en familia`;
   $("#plansBtn").textContent = pro ? "Ver mi plan" : "👑 Ver planes";
   const v = { inicio: vistaInicio, despensa: vistaDespensa, mercado: vistaMercado, vence: vistaVence, mas: vistaMas }[tab] || vistaInicio;
   $("#view").innerHTML = v();
@@ -555,7 +570,8 @@ function vistaMas() {
     <button class="btn ghost wide hidden" id="aInstall" style="margin-bottom:8px">📲 Instalar la app en el celular</button>
     <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`)}">💬 Soporte por WhatsApp</a>
     <button class="btn ghost wide sm" id="aBorrar" style="color:var(--red)">🗑️ Borrar todos los datos de este celular</button>
-  </div>`;
+  </div>
+  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : ""}`;
 }
 
 // ================= EVENTOS =================
@@ -596,6 +612,7 @@ function montar() {
   if (q("#aExp")) q("#aExp").onclick = exportar;
   if (q("#aImp")) q("#aImp").onclick = importar;
   if (q("#aBorrar")) q("#aBorrar").onclick = borrarTodo;
+  if (q("#aAdmin")) q("#aAdmin").onclick = abrirAdmin;
   if (q("#aInstall") && deferredInstall) { q("#aInstall").classList.remove("hidden"); q("#aInstall").onclick = instalar; }
 }
 $("#fab").onclick = () => formProducto();
@@ -972,7 +989,7 @@ function abrirPlanes() {
       <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>🥫 Hasta ${CFG.GRATIS.productos} productos</li><li>⏰ Avisos de vencimiento</li><li>🛒 Lista del mercado</li><li>🧾 Últimas ${CFG.GRATIS.compras} compras</li><li>📱 Solo en este celular</li></ul></div>
       <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ Productos ilimitados</li><li>👨‍👩‍👧 Despensa en familia en vivo</li><li>🆓 La familia se une gratis</li><li>💰 Historial y gasto por mes</li><li>📲 Hasta 5 celulares</li></ul></div>
     </div>
-    ${pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : S.hogar ? `<div class="okbox">✅ Tienes PRO gracias a tu hogar compartido.</div>` : ""}
+    ${pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : pro ? `<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(S.pro.codigo)}</b></div>` : S.hogar ? `<div class="okbox">✅ Tienes PRO gracias a tu hogar compartido.</div>` : ""}
     ${pro ? "" : `
     <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
     <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
@@ -1043,12 +1060,14 @@ function revisarRegresoPago() {
 $("#plansBtn").onclick = abrirPlanes;
 $("#fPlans").onclick = abrirPlanes;
 
-// ================= PANEL DL COMPANY (oculto: toca 5 veces el logo de DL COMPANY) =================
-let logoTaps = 0, logoT = 0, adminClave = "";
-$("#dlfLogo").addEventListener("click", () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; panelDL(); } });
+// ================= PANEL DE ADMINISTRADOR DL COMPANY =================
+// Se abre tocando 5 veces el logo de DL COMPANY (pie de página), con ?admin en el enlace,
+// o desde Más → Panel de administrador (aparece en el celular donde ya entraste una vez).
+let logoTaps = 0, logoT = 0;
+$("#dlfLogo").addEventListener("click", () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } });
 // Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
 function msgCodigo(c) {
-  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL DESPENSA* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app, toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL DESPENSA* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
 }
 function visita(ev, porDia) {
   try {
@@ -1058,52 +1077,211 @@ function visita(ev, porDia) {
     rpc("anotar_visita", { p_app: "despensa", p_evento: ev }).catch(() => {});
   } catch (e) {}
 }
-async function visitasHTML(clave) {
-  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ p_app: "despensa", p_dias: 14, p_clave: clave }) });
-  if (!r.ok) return `<div class="pend">Clave de administrador incorrecta o sin conexión.</div>`;
+// Si la nota tiene un celular colombiano, el botón Enviar abre el chat de ese cliente
+function telDe(nota) { const d = String(nota || "").replace(/\D/g, ""); const m = d.match(/(?:57)?(3\d{9})/); return m ? "57" + m[1] : ""; }
+function waA(tel, msg) { return `https://wa.me/${tel || ""}?text=${encodeURIComponent(msg)}`; }
+const fCorta = ts => ts ? new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "2-digit" }) : "—";
+const hace = ts => { if (!ts) return "—"; const m = Math.round((Date.now() - new Date(ts)) / 6e4); return m < 60 ? `hace ${Math.max(m, 1)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
+const ADMIN_EMAIL = "d.l.company.2026@gmail.com";
+const ADM = { ses: null, vista: "resumen", codigos: null, filtro: "todos", busca: "", nuevos: [] };
+try { ADM.ses = JSON.parse(localStorage.getItem("dldes_adm_ses")) || null; } catch (e) {}
+const esAdminCel = () => !!ADM.ses || (() => { try { return localStorage.getItem("dldes_admin") === "1"; } catch (e) { return false; } })();
+function guardarSes(j) {
+  ADM.ses = { token: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: (j.user && j.user.email) || ADMIN_EMAIL };
+  try { localStorage.setItem("dldes_adm_ses", JSON.stringify(ADM.ses)); localStorage.setItem("dldes_admin", "1"); localStorage.setItem("dl_notrack", "1"); } catch (e) {}
+}
+function borrarSes() { ADM.ses = null; try { localStorage.removeItem("dldes_adm_ses"); } catch (e) {} }
+async function authPost(grant, body) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(/invalid/i.test(j.error_description || j.msg || j.error || "") ? "Correo o contraseña incorrectos." : (j.error_description || j.msg || "No se pudo ingresar."));
+  return j;
+}
+async function tokenAdmin() {
+  if (!ADM.ses) throw new Error("sesion");
+  if (Date.now() < ADM.ses.exp) return ADM.ses.token;
+  try { guardarSes(await authPost("refresh_token", { refresh_token: ADM.ses.refresh })); return ADM.ses.token; }
+  catch (e) { borrarSes(); loginAdmin("Tu sesión se venció. Ingresa de nuevo."); throw new Error("sesion"); }
+}
+async function admRpc(fn, args) {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(Object.assign({ p_clave: null }, args || {})) });
+  const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  if (j && j.ok === false && /Clave|Solo/.test(j.msg || "")) { borrarSes(); loginAdmin("Esta cuenta no es administradora de DL COMPANY."); throw new Error("sesion"); }
+  return j;
+}
+// Plan ilimitado del dueño en este celular
+async function activarProDueno() {
+  try {
+    const r = await admRpc("despensa_admin_pro", { p_dispositivo: S.device });
+    if (r && r.ok) { const nuevo = !S.pro || S.pro.codigo !== r.codigo; S.pro = { codigo: r.codigo, ts: Date.now(), check: Date.now(), dueno: true }; guardar(false); if (nuevo) toast("👑 Plan ilimitado de DL COMPANY activo en este celular"); }
+  } catch (e) {}
+}
+function abrirAdmin() {
+  if (TOUR) endTour();
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  $("#adm").classList.add("on"); document.body.style.overflow = "hidden";
+  if (ADM.ses) { pintarAdmin(); activarProDueno(); } else loginAdmin();
+}
+function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); }
+$("#admClose").onclick = cerrarAdmin;
+function loginAdmin(msg) {
+  $("#admTabs").classList.add("hidden"); $("#admSalir").classList.add("hidden");
+  $("#admBody").innerHTML = `<div class="card" style="max-width:420px;margin:24px auto">
+    <img src="dl-company.png" alt="" style="width:86px;height:86px;border-radius:16px;margin:4px auto 10px;display:block">
+    <h3 style="justify-content:center">🔐 Ingreso de administrador</h3>
+    <p class="hint" style="text-align:center">Solo para DL COMPANY -TECHNOLOGY-. Usa el mismo correo y contraseña de tu cuenta de DL COMANDA PRO.</p>
+    ${msg ? `<div class="pend">${esc(msg)}</div>` : ""}
+    <label class="fl" for="amEmail">Correo</label>
+    <input class="in" id="amEmail" type="email" autocomplete="username" inputmode="email" value="${ADMIN_EMAIL}">
+    <label class="fl" for="amPass">Contraseña</label>
+    <div class="row"><input class="in" id="amPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn ghost" id="amVer" type="button" style="flex:0 0 52px" aria-label="Ver contraseña">👁️</button></div>
+    <button class="btn wide" id="amBtn" style="margin-top:12px">Ingresar</button>
+    <p class="hint" style="font-size:12px;text-align:center;margin:10px 0 0">¿Olvidaste la contraseña? Cámbiala desde DL COMANDA PRO y úsala aquí.</p></div>`;
+  const e = $("#amEmail"), p = $("#amPass"), b = $("#amBtn");
+  $("#amVer").onclick = () => { p.type = p.type === "password" ? "text" : "password"; };
+  setTimeout(() => p.focus(), 200);
+  const entrar = async () => {
+    if (!e.value.trim() || !p.value) { toast("Escribe tu correo y contraseña"); return; }
+    if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+    b.disabled = true; b.textContent = "Ingresando…";
+    try {
+      guardarSes(await authPost("password", { email: e.value.trim().toLowerCase(), password: p.value }));
+      const r = await admRpc("despensa_admin_resumen");
+      ADM.resumen = r; ADM.vista = "resumen";
+      await activarProDueno();
+      pintarAdmin(true); toast("👋 Bienvenido, administrador");
+    } catch (er) { if (er.message !== "sesion") loginAdmin(er.message || "Sin conexión"); }
+  };
+  b.onclick = entrar; p.onkeydown = ev => { if (ev.key === "Enter") entrar(); };
+}
+$("#admSalir").onclick = async () => { if (await confirmar("🚪 Cerrar sesión", "Sales del panel de administrador en este celular. Tu plan ilimitado sigue activo.", "Cerrar sesión")) { borrarSes(); ADM.codigos = null; loginAdmin(); } };
+document.querySelectorAll("#admTabs [data-av]").forEach(b => b.onclick = () => { ADM.vista = b.dataset.av; pintarAdmin(); });
+async function pintarAdmin(yaTengoResumen) {
+  $("#admTabs").classList.remove("hidden"); $("#admSalir").classList.remove("hidden");
+  document.querySelectorAll("#admTabs [data-av]").forEach(b => b.classList.toggle("on", b.dataset.av === ADM.vista));
+  const body = $("#admBody");
+  body.innerHTML = `<p class="hint" style="text-align:center;margin-top:30px">Cargando…</p>`;
+  try {
+    if (ADM.vista === "resumen") { if (!yaTengoResumen || !ADM.resumen) ADM.resumen = await admRpc("despensa_admin_resumen"); body.innerHTML = admResumen(ADM.resumen); }
+    else if (ADM.vista === "codigos") { const r = await admRpc("despensa_codigos_lista"); ADM.codigos = r.codigos || []; body.innerHTML = admCodigos(); }
+    else if (ADM.vista === "hogares") { const r = await admRpc("despensa_hogares_lista"); body.innerHTML = admHogares(r.hogares || []); }
+    else if (ADM.vista === "visitas") body.innerHTML = `<div class="card">${await visitasHTML()}</div>`;
+    montarAdmin();
+  } catch (e) { if (e.message !== "sesion") body.innerHTML = `<div class="pend">⚠️ ${esc(e.message || "Sin conexión")}. <button class="btn sm" id="admReint">Reintentar</button></div>`; const b = $("#admReint"); if (b) b.onclick = () => pintarAdmin(); }
+}
+const tileA = (n, t, c) => `<div class="kpi ${c || ""}" style="cursor:default"><div class="n" style="font-size:22px">${n}</div><div class="t">${t}</div></div>`;
+function admResumen(r) {
+  const meses = r.por_mes || [], mx = Math.max(1, ...meses.map(m => m.n));
+  const nombreMes = k => new Date(k + "-15T12:00").toLocaleDateString("es-CO", { month: "short", year: "2-digit" });
+  return `<div class="card" style="background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:0">
+      <div style="font-size:12.5px;font-weight:800;opacity:.9">💰 Ventas de DL DESPENSA PRO (códigos activados)</div>
+      <div style="font-size:30px;font-weight:900;margin:2px 0">${plata(r.activados * CFG.PRECIO_PRO)}</div>
+      <div style="font-size:12.5px;opacity:.9">${r.activados} venta${r.activados === 1 ? "" : "s"} × ${plata(CFG.PRECIO_PRO)} · valor estimado en pesos${r.activados_hoy ? ` · <b>${r.activados_hoy} hoy</b>` : ""}</div>
+    </div>
+    <button class="btn gold wide" id="admNuevo" style="margin-bottom:12px">➕ Generar código para un cliente</button>
+    <div class="kpis">
+      ${tileA(r.codigos, "🎟️ Códigos generados" + (r.generados_hoy ? ` · ${r.generados_hoy} hoy` : ""), "b")}
+      ${tileA(r.activados, "✅ Activados (clientes PRO)", "g")}
+      ${tileA(r.sin_usar, "⏳ Entregados sin activar", r.sin_usar ? "o" : "")}
+      ${tileA(r.anulados, "⛔ Anulados", r.anulados ? "r" : "")}
+      ${tileA(r.celulares, "📲 Celulares con PRO", "b")}
+      ${tileA(`${r.hogares}<small style="font-size:12px;color:var(--mid)"> · ${r.hogares_7d} activos</small>`, "👨‍👩‍👧 Hogares en familia", "g")}
+    </div>
+    <div class="card"><h3>📅 Activaciones por mes</h3>
+      ${meses.length ? meses.map(m => `<div style="margin:6px 0"><small style="font-weight:800;color:var(--mid)">${nombreMes(m.mes)}</small><b style="float:right">${m.n} · ${plata(m.n * CFG.PRECIO_PRO)}</b><div class="bar"><i style="width:${m.n * 100 / mx}%"></i></div></div>`).join("") : `<p class="hint" style="margin:0">Aún no hay códigos activados. Cuando un cliente active su código aparecerá aquí.</p>`}
+    </div>
+    <div class="card"><h3>🧾 Cómo vender un código</h3>
+      <p class="hint" style="margin:0">1) El cliente te escribe por WhatsApp desde la app. 2) Te paga por <b>Nequi</b> o <b>llave Bre-B</b>. 3) Aquí tocas <b>Generar código</b>, pones su nombre y celular en la nota y tocas <b>Enviar</b>: se abre su chat con el mensaje listo. 4) Él lo escribe en <b>Activar membresía</b>.</p>
+    </div>`;
+}
+function admCodigos() {
+  const q = norm(ADM.busca), f = ADM.filtro;
+  const est = c => !c.activo ? "anulado" : c.primer_uso ? "activado" : "sinusar";
+  const lista = (ADM.codigos || []).filter(c => (f === "todos" || est(c) === f) && (!q || norm(c.codigo + " " + (c.nota || "") + " " + (c.hogar || "")).includes(q)));
+  const n = k => (ADM.codigos || []).filter(c => k === "todos" || est(c) === k).length;
+  return `<div class="card"><h3>➕ Generar códigos</h3>
+      <div class="row"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
+      <button class="btn gold wide" id="gBtn" style="margin-top:8px">🎟️ Generar</button>
+      <div id="gOut">${ADM.nuevos.length ? nuevosHTML() : ""}</div>
+    </div>
+    <div class="search"><input class="in" id="cBusca" placeholder="🔎 Buscar por código, cliente o celular" value="${esc(ADM.busca)}"></div>
+    <div class="chips">${[["todos", "Todos"], ["sinusar", "⏳ Sin activar"], ["activado", "✅ Activados"], ["anulado", "⛔ Anulados"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-cf="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card">${lista.length ? lista.map(c => `<div class="li" style="align-items:flex-start">
+        <div class="tx" style="cursor:default"><b style="letter-spacing:1px">${esc(c.codigo)}</b>
+          <small>${esc(c.nota || "sin nota")}</small>
+          <small>${est(c) === "anulado" ? `<span class="tag r">⛔ Anulado</span>` : est(c) === "activado" ? `<span class="tag g">✅ Activado ${fCorta(c.primer_uso)}</span>` : `<span class="tag o">⏳ Sin activar</span>`}<span class="tag k">📲 ${c.usos}/${c.max_dispositivos}</span>${c.hogar ? `<span class="tag b">👨‍👩‍👧 Hogar</span>` : ""}<span style="font-size:11px">Creado ${fCorta(c.creado)}</span></small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), msgCodigo(c.codigo))}">📤 Enviar</a>
+            <button class="btn ghost sm" data-cp="${esc(c.codigo)}">📋</button>
+            <button class="btn ghost sm" data-nt="${esc(c.codigo)}" title="Editar nota">✏️</button>
+            ${c.usos ? `<button class="btn ghost sm" data-lib="${esc(c.codigo)}" title="Liberar celulares">♻️ Liberar</button>` : ""}
+            <button class="btn ${c.activo ? "ghost" : ""} sm" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}" ${c.activo ? `style="color:var(--red)"` : ""}>${c.activo ? "⛔ Anular" : "✔ Reactivar"}</button>
+          </div></div></div>`).join("") : `<div class="empty"><div class="big">🎟️</div><p>${ADM.codigos.length ? "No hay códigos con ese filtro." : "Aún no has generado códigos."}</p></div>`}</div>`;
+}
+function nuevosHTML() {
+  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c))}">📤 Enviar</a></div>`).join("")}`;
+}
+function admHogares(hs) {
+  return `<p class="hint">Familias que comparten su despensa en la nube. Tú solo ves cuántos productos y compras tienen, para saber si la usan.</p>
+    <div class="card">${hs.length ? hs.map(h => `<div class="li" style="align-items:flex-start"><div class="em">🏠</div>
+      <div class="tx" style="cursor:default"><b>${esc(h.nombre || "Sin nombre")}</b>
+        <small>Hogar <b>${esc(h.id)}</b> · código ${esc(h.dueno_codigo)}${h.nota ? ` (${esc(h.nota)})` : ""}</small>
+        <small><span class="tag k">🥫 ${h.productos} productos</span><span class="tag k">🧾 ${h.compras} compras</span>${h.activo === false ? `<span class="tag r">Código anulado</span>` : ""}</small>
+        <small>Última actividad ${hace(h.actualizado)} · creado ${fCorta(h.creado)}</small>
+        <button class="btn ghost sm" data-hb="${esc(h.id)}" style="margin-top:6px;color:var(--red)">🗑️ Borrar de la nube</button>
+      </div></div>`).join("") : `<div class="empty"><div class="big">👨‍👩‍👧</div><p>Todavía ningún cliente PRO ha creado un hogar compartido.</p></div>`}</div>`;
+}
+function montarAdmin() {
+  const b = $("#admBody"), q = s => b.querySelector(s);
+  if (q("#admNuevo")) q("#admNuevo").onclick = () => { ADM.vista = "codigos"; pintarAdmin().then(() => { const n = $("#gNota"); n && n.focus(); }); };
+  if (q("#gBtn")) q("#gBtn").onclick = async () => {
+    const g = q("#gBtn"), nota = q("#gNota").value.trim();
+    g.disabled = true; g.textContent = "Generando…";
+    try {
+      const r = await admRpc("despensa_generar", { p_cantidad: parseInt(q("#gCant").value) || 1, p_nota: nota });
+      if (!r.ok) { toast(r.msg || "No se pudo"); g.disabled = false; g.textContent = "🎟️ Generar"; return; }
+      ADM.nuevos = r.codigos.map(c => ({ c, nota })); ADM.resumen = null;
+      try { await navigator.clipboard.writeText(r.codigos.join("\n")); } catch (e) {}
+      vibrar(30); await pintarAdmin(); toast("🎟️ Código listo para enviar");
+    } catch (e) { if (e.message !== "sesion") { toast("⚠️ Sin conexión"); g.disabled = false; g.textContent = "🎟️ Generar"; } }
+  };
+  if (q("#cBusca")) { const i = q("#cBusca"); i.oninput = () => { ADM.busca = i.value; const pos = i.selectionStart; $("#admBody").innerHTML = admCodigos(); montarAdmin(); const n = $("#cBusca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  b.querySelectorAll("[data-cf]").forEach(x => x.onclick = () => { ADM.filtro = x.dataset.cf; $("#admBody").innerHTML = admCodigos(); montarAdmin(); });
+  b.querySelectorAll("[data-cp]").forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.cp); toast("📋 Copiado"); } catch (e) { toast(x.dataset.cp); } });
+  b.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => {
+    const c = ADM.codigos.find(k => k.codigo === x.dataset.nt);
+    openSheet(`<h3>✏️ Nota de ${esc(c.codigo)}</h3><p class="hint">Nombre y celular del cliente. Si pones el celular, el botón Enviar abre su chat directo.</p><input class="in" id="ntIn" maxlength="80" value="${esc(c.nota || "")}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = async () => { try { await admRpc("despensa_nota", { p_codigo: c.codigo, p_nota: sh.querySelector("#ntIn").value.trim() }); closeSheet(); pintarAdmin(); } catch (e) { toast("No se pudo"); } };
+    });
+  });
+  b.querySelectorAll("[data-lib]").forEach(x => x.onclick = async () => {
+    if (!(await confirmar("♻️ Liberar celulares", `El código <b>${esc(x.dataset.lib)}</b> se podrá activar de nuevo en ${5} celulares (útil si el cliente cambió de celular).`, "Liberar"))) return;
+    try { const r = await admRpc("despensa_liberar", { p_codigo: x.dataset.lib }); toast(r.ok ? "♻️ Celulares liberados" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  b.querySelectorAll("[data-act]").forEach(x => x.onclick = async () => {
+    const [c, a] = x.dataset.act.split("|");
+    if (a === "0" && !(await confirmar("⛔ Anular código", `El cliente con el código <b>${esc(c)}</b> vuelve al plan Gratis${"" } y su hogar en familia deja de sincronizar. Úsalo si se reembolsó o se compartió el código.`, "Anular", "red"))) return;
+    try { const r = await admRpc("despensa_desactivar", { p_codigo: c, p_activo: a === "1" }); ADM.resumen = null; toast(r.ok ? (a === "1" ? "✔ Reactivado" : "⛔ Anulado") : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  b.querySelectorAll("[data-hb]").forEach(x => x.onclick = async () => {
+    if (!(await confirmar("🗑️ Borrar hogar de la nube", `Se borra la copia en la nube del hogar <b>${esc(x.dataset.hb)}</b> (por ejemplo, si el cliente lo pidió). Cada celular conserva su copia, pero dejan de sincronizarse.`, "Borrar", "red"))) return;
+    try { const r = await admRpc("despensa_hogar_borrar", { p_hogar: x.dataset.hb }); ADM.resumen = null; toast(r.ok ? "Hogar borrado" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+}
+async function visitasHTML() {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ p_app: "despensa", p_dias: 30 }) });
+  if (!r.ok) return `<div class="pend">No se pudieron cargar las visitas. Revisa tu conexión.</div>`;
   const data = await r.json(), by = {}, K = ["visitas", "anuncio", "cuenta", "activos"], tot = { visitas: 0, anuncio: 0, cuenta: 0, activos: 0 };
   (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
   const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
   const tile = (n, t) => `<div class="kpi" style="text-align:center;padding:8px 4px;cursor:default"><div class="n" style="font-size:19px">${n}</div><div class="t" style="font-size:11px">${t}</div></div>`;
-  return `<p class="hint">📈 Últimos 14 días. Tus visitas como administrador no se cuentan.</p>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "Anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
-    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="opacity:.7;font-size:10.5px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
-}
-function panelDL() {
-  openSheet(`<h3>🛠️ Panel DL COMPANY</h3><p class="hint">Genera y administra los códigos PRO de DL DESPENSA.</p>
-    <label class="fl" for="ak">Clave de administrador</label><input class="in" id="ak" type="password" autocomplete="off" value="${esc(adminClave)}">
-    <div class="row" style="margin-top:8px"><input class="in" id="an" type="number" min="1" max="50" value="1" style="max-width:90px;flex:none"><input class="in" id="anota" maxlength="80" placeholder="Nota: cliente / teléfono"></div>
-    <div class="grid2" style="margin-top:10px"><button class="btn gold" id="aGen">Generar código(s)</button><button class="btn ghost" id="aList">Ver códigos</button></div>
-    <button class="btn ghost wide" id="aVis" style="margin-top:8px">📈 Ver visitas y registros</button>
-    <div id="aOut" style="margin-top:12px"></div>
-    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
-      const out = sh.querySelector("#aOut"), clave = () => (adminClave = sh.querySelector("#ak").value.trim());
-      sh.querySelector("[data-x]").onclick = closeSheet;
-      sh.querySelector("#aGen").onclick = async () => {
-        out.innerHTML = "<p class='hint'>Generando…</p>";
-        try {
-          const r = await rpc("despensa_generar", { p_clave: clave(), p_cantidad: parseInt(sh.querySelector("#an").value) || 1, p_nota: sh.querySelector("#anota").value.trim() });
-          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
-          out.innerHTML = `<div class="card" style="box-shadow:none"><h3>✅ Códigos nuevos</h3>${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px">${c}</b></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(msgCodigo(c))}">Enviar</a></div>`).join("")}</div>`;
-          try { await navigator.clipboard.writeText(r.codigos.join("\n")); toast("📋 Código(s) copiado(s)"); } catch (e) {}
-        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
-      };
-      sh.querySelector("#aVis").onclick = async () => {
-        out.innerHTML = "<p class='hint'>Cargando…</p>";
-        try { out.innerHTML = await visitasHTML(clave()); try { localStorage.setItem("dl_notrack", "1"); } catch (e) {} }
-        catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
-      };
-      sh.querySelector("#aList").onclick = async () => {
-        out.innerHTML = "<p class='hint'>Cargando…</p>";
-        try {
-          const r = await rpc("despensa_codigos_lista", { p_clave: clave() });
-          if (!r.ok) { out.innerHTML = `<div class="pend">${esc(r.msg)}</div>`; return; }
-          out.innerHTML = r.codigos.length ? `<div class="card" style="box-shadow:none">${r.codigos.map(c => `<div class="li"><div class="tx"><b style="letter-spacing:1px;font-size:14px">${esc(c.codigo)}</b><small>${esc(c.nota || "sin nota")} · ${c.usos}/${c.max_dispositivos} celulares · ${c.activo ? "🟢 activo" : "⛔ anulado"}</small></div><div class="qty"><button title="Liberar celulares" data-lib="${esc(c.codigo)}">♻️</button><button title="${c.activo ? "Anular" : "Reactivar"}" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}">${c.activo ? "⛔" : "✔"}</button></div></div>`).join("")}</div>` : "<p class='hint'>Aún no hay códigos.</p>";
-          out.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => { const r2 = await rpc("despensa_liberar", { p_clave: adminClave, p_codigo: b.dataset.lib }); toast(r2.ok ? "♻️ Celulares liberados" : "No se pudo"); sh.querySelector("#aList").click(); });
-          out.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => { const [c, a] = b.dataset.act.split("|"); const r2 = await rpc("despensa_desactivar", { p_clave: adminClave, p_codigo: c, p_activo: a === "1" }); toast(r2.ok ? "Listo" : "No se pudo"); sh.querySelector("#aList").click(); });
-        } catch (e) { out.innerHTML = `<div class="pend">${esc(e.message || "Sin conexión")}</div>`; }
-      };
-    });
+  return `<h3>📈 Visitas y registros · 30 días</h3><p class="hint">Tus visitas como administrador no se cuentan. <b>Registros</b> = personas que crearon su despensa o se unieron a una familia.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "De anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
+    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center"><thead><tr style="color:var(--mid);font-size:11px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:6px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
 }
 
 // ================= GUÍA (se activa sola la primera vez) =================
@@ -1180,7 +1358,8 @@ $("#year").textContent = new Date().getFullYear();
 render();
 addEventListener("visibilitychange", () => { if (!document.hidden && S.setup) { if (S.hogar) bajar(true); if (!$("#scrim").classList.contains("on") && !TOUR) render(); revisarAvisos(); } });
 (() => {
-  let h = null; try { h = new URLSearchParams(location.search).get("hogar"); } catch (e) {}
+  let h = null, adm = false; try { const u = new URLSearchParams(location.search); h = u.get("hogar"); adm = u.has("admin"); } catch (e) {}
+  if (adm) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(abrirAdmin, 300); return; }
   if (h) { try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!S.hogar || S.hogar.id !== h.toUpperCase()) { setTimeout(() => unirseHogar(h.toUpperCase()), 500); return; } }
   setTimeout(() => {
     if (TOUR || $("#scrim").classList.contains("on")) return;
