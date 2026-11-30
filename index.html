@@ -170,6 +170,8 @@ body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
 .tblock{position:absolute;inset:0}
 .tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,12,8,.74);border:2px solid #fbbf24;transition:all .3s;pointer-events:none}
 .tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.tvoz{position:absolute;right:12px;top:12px;border:0;background:#e6f4ea;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.tbar{height:3px;background:#e6efe9;border-radius:2px;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#2e9d5b}
 .ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#0f2419;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
 .ttip .tstep{font-size:11px;font-weight:900;color:#0f766e;letter-spacing:1px;text-transform:uppercase}
 .ttip h5{margin:4px 0 6px;font-size:18px;font-weight:900}
@@ -1306,6 +1308,36 @@ const GUIAS = {
     { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> guardas hasta ${CFG.GRATIS.productos} productos. Con <b>PRO</b> todo es ilimitado y compartido por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
   ]
 };
+// ================= VOZ DE LA GUÍA =================
+// Lee cada paso en voz alta y avanza sola al terminar. Sin voz (silenciada o sin permiso del celular) avanza al ritmo de lectura.
+const GV = { ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window, on: true, voz: null, tok: 0, t: null, bloq: false };
+try { GV.on = localStorage.getItem("dldes_tour_voz") !== "0"; } catch (e) {}
+function elegirVoz() { if (!GV.ok) return; const L = speechSynthesis.getVoices() || []; for (const p of ["es-co", "es-us", "es-419", "es-mx", "es-es", "es"]) { const v = L.find(x => (x.lang || "").replace("_", "-").toLowerCase().startsWith(p)); if (v) { GV.voz = v; return; } } }
+if (GV.ok) { elegirVoz(); try { speechSynthesis.addEventListener("voiceschanged", elegirVoz); } catch (e) {} }
+function guiaCallar() { GV.tok++; clearTimeout(GV.t); try { if (GV.ok) speechSynthesis.cancel(); } catch (e) {} }
+function guiaVoz(s, i, last) {
+  guiaCallar(); const tok = GV.tok;
+  const texto = (s.t + ". " + s.p).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/[›‹·•]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const palabras = texto.split(" ").length, bar = document.querySelector("#tour .tbar i");
+  const sig = (ms, barra) => {
+    if (last) return; clearTimeout(GV.t);
+    if (bar && barra) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; }
+    GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i) { TOUR.i++; showStep(); } }, ms);
+  };
+  const porLectura = () => sig(Math.max(4000, palabras * 280 + 1500), true);
+  if (!GV.ok || !GV.on) { porLectura(); return; }
+  let empezo = false;
+  try {
+    const u = new SpeechSynthesisUtterance(texto); u.lang = GV.voz ? GV.voz.lang : "es-CO"; if (GV.voz) u.voice = GV.voz; u.rate = 1.02;
+    u.onstart = () => { if (tok !== GV.tok) return; empezo = true; const ms = palabras * 400 + 1200; if (bar) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; } clearTimeout(GV.t); GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i && !last) { TOUR.i++; showStep(); } }, palabras * 520 + 6000); };
+    u.onend = () => { if (tok === GV.tok && empezo) sig(900); };
+    u.onerror = e => { if (tok !== GV.tok || empezo) return; if (e && e.error === "not-allowed") GV.bloq = true; porLectura(); };
+    speechSynthesis.speak(u);
+  } catch (e) { porLectura(); return; }
+  setTimeout(() => { if (tok === GV.tok && !empezo) { GV.bloq = true; porLectura(); } }, 1800);
+}
+// El celular solo deja hablar después de un toque: al primer toque se lee el paso actual
+document.addEventListener("pointerdown", () => { if (!GV.bloq || !TOUR) return; GV.bloq = false; const i = TOUR.i; setTimeout(() => { if (TOUR && TOUR.i === i) guiaVoz(TOUR.steps[i], i, i === TOUR.steps.length - 1); }, 60); }, true);
 let TOUR = null;
 const tourVisto = k => { try { return localStorage.getItem("dldes_tour_" + k) === "1"; } catch (e) { return false; } };
 function startTour(kind) {
@@ -1317,14 +1349,15 @@ function endTour() {
   if (!TOUR) return;
   try { localStorage.setItem("dldes_tour_" + TOUR.kind, "1"); } catch (e) {}
   TOUR = null; $("#tour").classList.remove("on");
+  guiaCallar();
 }
 function showStep() {
   const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
   if (s.before) s.before();
   const spot = $("#tour .tspot"), tip = $("#tour .ttip");
-  tip.innerHTML = `<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+  tip.innerHTML = `${GV.ok ? `<button class="tvoz" type="button" data-tv aria-label="${GV.on ? "Silenciar la guía" : "Activar la voz"}">${GV.on ? "🔊" : "🔇"}</button>` : ""}<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
     <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
-    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>`;
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>${last ? "" : `<div class="tbar"><i></i></div>`}`;
   const pintar = () => {
     const el = s.el && document.querySelector(s.el);
     if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === "fixed")) {
@@ -1341,6 +1374,8 @@ function showStep() {
   tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct, k = TOUR.kind; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
   const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
   const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { GV.on = !GV.on; try { localStorage.setItem("dldes_tour_voz", GV.on ? "1" : "0"); } catch (e) {} showStep(); };
+  guiaVoz(s, i, last);
 }
 addEventListener("resize", () => { if (TOUR) showStep(); });
 $("#guiaBtn").onclick = () => { if (!TOUR) startTour(S.setup ? "app" : "inicio"); };
