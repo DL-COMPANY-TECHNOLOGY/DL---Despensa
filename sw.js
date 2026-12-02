@@ -1,5 +1,5 @@
 // DL DESPENSA: funciona sin internet. Sube la versión al publicar cambios.
-const CACHE = "dl-despensa-v1.3.2-pago-auto";
+const CACHE = "dl-despensa-v1.3.3-usd7";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dl-company.png", "legal.html"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -8,7 +8,7 @@ App de **DL COMPANY -TECHNOLOGY-** para saber qué hay en casa, usar primero lo 
 - **Mercado:** "✨ Agregar lo que se acabó", agregar a mano, precios y total, marcar lo que va al carrito, compartir por WhatsApp y **Terminar compra** (todo pasa a la despensa, se guarda lo pagado y se calculan fechas de vencimiento aproximadas).
 - **Vence:** vencidos, hoy y mañana, esta semana y más adelante; ✅ lo usé / 🗑️ se dañó (registra la plata perdida). Avisos en el celular.
 - **Más:** despensa en familia (PRO), gasto por mes, historial de compras (repetir compra), copia de seguridad, tema claro/oscuro.
-- **Planes:** Gratis (30 productos, últimas 3 compras, solo este celular) y PRO (pago único de $20.000 COP en Colombia o US$6 en Latinoamérica; productos ilimitados, historial completo, despensa en familia; código para hasta 5 celulares). Los familiares se unen gratis con el código del hogar.
+- **Planes:** Gratis (30 productos, últimas 3 compras, solo este celular) y PRO (pago único de $20.000 COP en Colombia o US$7 en Latinoamérica; productos ilimitados, historial completo, despensa en familia; código para hasta 5 celulares). Los familiares se unen gratis con el código del hogar.
 - **Guía** que se activa sola (empieza en la bienvenida, recorre la app y termina en los planes) y botón 🧭 Guía siempre visible en el encabezado.
 - Funciona sin internet e instalable (PWA). Sin cuenta ni correo.
 
