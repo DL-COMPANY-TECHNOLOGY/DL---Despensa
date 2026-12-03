@@ -1,20 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-    <linearGradient id="jar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecfdf5"/></linearGradient>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#0f3a2a"/><stop offset=".55" stop-color="#07201a"/><stop offset="1" stop-color="#020c08"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#34d399" stroke-opacity=".08" stroke-width="1.5"/></pattern>
+    <linearGradient id="borde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fbbf24" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".3" stop-color="#fcd34d"/><stop offset=".65" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+    <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".05"/><stop offset=".8" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity=".14"/></linearGradient>
+    <linearGradient id="hoja1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    <linearGradient id="carga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity=".85"/><stop offset="1" stop-color="#b45309" stop-opacity=".9"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="400" cy="108" r="120" fill="#ffffff" opacity=".07"/>
-  <!-- tapa -->
-  <rect x="150" y="102" width="212" height="58" rx="18" fill="#f59e0b"/>
-  <rect x="150" y="102" width="212" height="20" rx="10" fill="#fbbf24"/>
-  <!-- frasco -->
-  <path d="M168 158 h176 c22 0 38 18 38 40 v178 c0 34-26 60-60 60 H190 c-34 0-60-26-60-60 V198 c0-22 16-40 38-40z" fill="url(#jar)"/>
-  <!-- etiqueta -->
-  <rect x="160" y="300" width="192" height="74" rx="16" fill="#0f766e"/>
-  <text x="256" y="352" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#ffffff" letter-spacing="3">DL</text>
-  <!-- hoja -->
-  <path d="M256 280 c-4-52 24-90 78-98 c4 54-26 92-78 98z" fill="#22c55e"/>
-  <path d="M256 280 c0-40-24-70-66-76 c-2 42 22 72 66 76z" fill="#16a34a"/>
-  <path d="M256 282 c10-30 30-56 62-80" stroke="#bbf7d0" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="112" fill="url(#grid)"/>
+  <rect x="5" y="5" width="502" height="502" rx="108" fill="none" stroke="url(#borde)" stroke-width="5"/>
+  <ellipse cx="256" cy="300" rx="150" ry="120" fill="#10b981" opacity=".15" filter="url(#glow)"/>
+  <g filter="url(#sombra)">
+    <!-- frasco de vidrio con contorno neón -->
+    <path d="M178 168 h156 v18 c26 10 42 34 42 62 v126 a44 44 0 0 1 -44 44 H180 a44 44 0 0 1 -44 -44 V248 c0 -28 16 -52 42 -62 z" fill="#0a2a1f"/>
+    <!-- contenido (granos dorados) -->
+    <path d="M138 318 c40 -18 80 -18 118 0 s80 18 118 0 v56 a44 44 0 0 1 -44 44 H180 a44 44 0 0 1 -42 -44 z" fill="url(#carga)"/>
+    <g fill="#fde68a" opacity=".7"><circle cx="180" cy="350" r="6"/><circle cx="214" cy="372" r="5"/><circle cx="262" cy="352" r="6"/><circle cx="300" cy="380" r="5"/><circle cx="330" cy="346" r="6"/><circle cx="240" cy="392" r="5"/></g>
+    <path d="M178 168 h156 v18 c26 10 42 34 42 62 v126 a44 44 0 0 1 -44 44 H180 a44 44 0 0 1 -44 -44 V248 c0 -28 16 -52 42 -62 z" fill="url(#vidrio)" stroke="url(#neon)" stroke-width="6" filter="url(#glow)"/>
+    <!-- tapa dorada -->
+    <rect x="166" y="120" width="180" height="50" rx="16" fill="url(#oro)"/>
+    <g stroke="#92400e" stroke-opacity=".45" stroke-width="4"><path d="M190 128 v34"/><path d="M220 128 v34"/><path d="M250 128 v34"/><path d="M280 128 v34"/><path d="M310 128 v34"/></g>
+    <!-- hojas frescas -->
+    <path d="M256 290 c-10 -40 -46 -58 -78 -50 c4 38 40 58 78 50 z" fill="url(#hoja1)"/>
+    <path d="M256 290 c10 -46 50 -66 86 -56 c-6 44 -46 66 -86 56 z" fill="url(#hoja1)"/>
+    <path d="M256 290 v-46" stroke="#bbf7d0" stroke-width="5" stroke-linecap="round"/>
+    <!-- etiqueta DL -->
+    <rect x="196" y="300" width="120" height="0" fill="none"/>
+  </g>
+  <!-- brillo del vidrio -->
+  <path d="M158 236 c-4 40 -4 90 0 130" stroke="#fff" stroke-opacity=".35" stroke-width="9" stroke-linecap="round" fill="none"/>
 </svg>
