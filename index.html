@@ -1484,11 +1484,45 @@ addEventListener("visibilitychange", () => { if (!document.hidden && S.setup) { 
 if (S.hogar) bajar(true);
 setTimeout(revisarPro, 2500);
 setTimeout(revisarAvisos, 2000);
+// ================= ARIA: arranque guiado (primeros pasos y resumen de la despensa) =================
+window.DL_ARRANQUE = function () {
+  if (!S || !S.setup || TOUR || ($("#adm") && $("#adm").classList.contains("on"))) return null;
+  const compras = vivos(S.compras);
+  const pasos = [
+    { id: "productos", t: "Registra lo que hay en tu casa", hecho: P().length >= 10, irTexto: "Hacer el inventario rápido", ir: () => inventarioRapido(),
+      ayuda: "Con el *inventario rápido* tocas lo que tienes en la nevera, el congelador, la alacena y el aseo, y en un minuto queda todo registrado." + (P().length && P().length < 10 ? "\n\nVas con *" + P().length + "* de 10." : "") },
+    { id: "vence", t: "Ponle fecha de vencimiento a lo perecedero", hecho: P().some(p => p.ven), irTexto: "Ir a mi despensa", ir: () => go("despensa"),
+      ayuda: "Leche, carnes, quesos, frutas… toca el producto y pon cuándo vence. La app te avisa para que lo *uses primero* y no lo botes." },
+    { id: "lista", t: "Arma tu lista del mercado", hecho: L().length > 0 || compras.length > 0, irTexto: "Ir al mercado", ir: () => go("mercado"),
+      ayuda: "En *Mercado* la app te sugiere sola lo que se acabó o queda poco. Agrega lo que falte y compártela por WhatsApp con quien vaya a comprar." },
+    { id: "compra", t: "Registra tu primera compra", hecho: compras.length > 0, irTexto: "Ir al mercado", ir: () => go("mercado"),
+      ayuda: "Cuando vuelvas del mercado, marca lo que compraste y toca *Terminar compra*: los productos vuelven a tu despensa y la app lleva *cuánto gastas al mes*." },
+    { id: "hogar", t: "Comparte la despensa con tu familia", pro: !S.pro, hecho: !!S.hogar, irTexto: "Ver opciones", ir: () => go("mas"),
+      ayuda: "Crea tu *hogar* e invita a tu familia: todos ven la misma despensa y la misma lista, y nadie compra repetido." + (!S.pro ? "\n\nEsta función es del plan *PRO*." : "") }
+  ];
+  let resumen = null;
+  if (P().length) {
+    const pr = pronto(), bj = bajos(), l = [];
+    const venc = pr.filter(p => diasPara(p.ven) < 0).length, ya = pr.length - venc;
+    if (venc) l.push("⛔ *" + venc + "* producto(s) vencido(s): revísalos.");
+    if (ya) l.push("⏰ *" + ya + "* se vence(n) en 3 días o menos: " + pr.filter(p => diasPara(p.ven) >= 0).slice(0, 3).map(p => p.n).join(", ") + (ya > 3 ? "…" : "") + ". ¡Úsalos primero!");
+    if (bj.length) l.push("🛒 *" + bj.length + "* producto(s) se acabaron o queda poco.");
+    if (!pr.length && !bj.length) l.push("✅ Nada por vencer y la despensa está surtida.");
+    const g0 = gastoMes(0), g1 = gastoMes(1), perd = perdidoMes();
+    if (g0 || g1) l.push("💸 Mercado este mes: *" + plata(g0) + "*" + (g1 ? " (el mes pasado " + plata(g1) + ")" : ""));
+    if (perd) l.push("🗑️ Botaste *" + plata(perd) + "* en comida este mes.");
+    const acciones = [];
+    if (pr.length) acciones.push({ t: "⏰ Ver lo que se vence", ir: () => go("vence") });
+    if (bj.length) acciones.push({ t: "🛒 Armar la lista", ir: () => { autoLista(); go("mercado"); } });
+    resumen = { texto: l.join("\n"), acciones };
+  }
+  return { titulo: "Tu despensa en orden en 5 pasos", que: "despensa", pasos, resumen };
+};
 revisarRegresoPago();
 visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
 </script>
 <!-- ARIA · asistente de soporte de DL COMPANY (atiende los botones de WhatsApp de la app) -->
 <script>window.DL_CHAT_APP='despensa';</script>
-<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=2" async></script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=3" async></script>
 </body>
 </html>
